@@ -1,10 +1,15 @@
 # B71 Xmas Bonding Night 🎄
 
-Party app for 10 people, Dec 23, 2026 · 6pm. Live: https://b71-xmas-bonding-night.vercel.app
+Party app for 11 people, Dec 23, 2026 · 6pm. Live: https://b71-xmas-bonding-night.vercel.app
 
-1. **Random Dress Code**: pick a seat, set your full name, dress up a pixel character, then spin for red ❤️ or green 💚 (kept balanced).
-2. **Secret Christmas Wishes**: write a short wish to every other member. Wishes stay sealed until party time; the host reads each person's wishes aloud as they open their gift.
-3. **Gift Exchange**: bring a wrapped gift with no name. The host numbers the gifts at the party, and one tap draws a gift number for everyone.
+1. **Character**: find your name, tap "This is me", pick one of 12 pixel characters and dress it up.
+2. **Dress code**: one spin for red ❤️ or green 💚, split 6/5.
+3. **Wishes**: spin to get one person and write them a wish. Nobody gets themselves, everyone receives exactly one, and nobody can read someone else's.
+4. **Gift swap**: from 6pm, untick anyone absent and one person taps "Draw for everyone". The wheel spins on every phone at once.
+
+Each step has its own Christmas carol (synthesised in the browser, public-domain melodies).
+
+**Host panel** at `/#host` (needs the host code): progress, guest names, freeing a seat, the big-screen wish reader, and a CSV export.
 
 ## How it's built
 
@@ -17,4 +22,4 @@ Party app for 10 people, Dec 23, 2026 · 6pm. Live: https://b71-xmas-bonding-nig
 2. In `index.html`, set `API` to your project URL (`https://<ref>.supabase.co/rest/v1/rpc/`) and `KEY` to its publishable key.
 3. Serve the folder (`npx http-server .`) or deploy it to any static host.
 
-The party time and seat count live in the `settings` table.
+The party time and the auto-generated host code (`select host_code from settings`) live in the `settings` table.

@@ -9,13 +9,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%230a110d'/><rect x='1' y='3' width='6' height='4' fill='%231f3d2b'/><rect x='1' y='2' width='6' height='1' fill='%23c8f53c'/><rect x='3.5' y='2' width='1' height='5' fill='%23c8f53c'/><rect x='2' y='1' width='1' height='1' fill='%23c8f53c'/><rect x='5' y='1' width='1' height='1' fill='%23c8f53c'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a110d; --bg2:#0f1913; --panel:#132019; --panel2:#1a2a21; --line:#263a2e;
   --ink:#f2f0e7; --muted:#9db0a3; --cream:#efede3; --cream2:#dedccd; --dark:#0d1410;
   --lime:#c8f53c; --red:#e0322b; --green:#2f9e55;
-  --serif:'Playfair Display',Georgia,serif; --sans:'Be Vietnam Pro',system-ui,sans-serif;
+  --sans:'Montserrat',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -49,7 +49,7 @@ h2 .vi,h3 .vi{font-size:15px;font-weight:600;color:var(--muted);opacity:1;margin
 .cal .d23{color:var(--lime);font-weight:800;border:1.5px solid var(--lime);border-radius:50%;transform:rotate(-8deg)}
 .eb{margin:0;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .hero .eb{margin-top:34px;color:var(--ink);opacity:.85}
-h1{font:italic 800 clamp(50px,9.6vw,104px)/.95 var(--serif);margin:12px 0 0;letter-spacing:-.01em;position:relative}
+h1{font:italic 800 clamp(38px,8vw,88px)/1 var(--sans);margin:12px 0 0;letter-spacing:-.035em;position:relative}
 h1 .sp{color:var(--ink);font-size:.35em;vertical-align:.9em;margin-left:.12em;font-style:normal}
 .swash{display:block;width:min(560px,82%);height:auto;margin:-2px 0 0 -4px}
 .band{position:relative;margin:26px -20px 0;background:var(--cream);color:var(--dark);padding:24px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -71,9 +71,9 @@ nav a .vi{font-size:10px;margin-top:1px}
 
 /* sections */
 section{padding-top:64px}
-.sh{display:flex;align-items:flex-end;gap:16px;margin-bottom:10px}
-.no{font:italic 800 64px/.8 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--lime);flex:none}
-h2{font:italic 800 clamp(30px,5vw,46px)/1.05 var(--serif);margin:4px 0 0}
+.sh{display:flex;align-items:flex-start;gap:18px;margin-bottom:14px}
+.no{min-width:88px;margin-top:24px;font:italic 800 60px/.8 var(--sans);color:var(--bg);-webkit-text-stroke:3px var(--lime);paint-order:stroke fill;flex:none}
+h2{font:italic 800 clamp(25px,4.4vw,40px)/1.12 var(--sans);letter-spacing:-.02em;margin:4px 0 0}
 h3{margin:0;font-size:19px}
 .lead{max-width:700px;color:#d6dccf;margin:8px 0 20px;font-size:16px}
 .muted{color:var(--muted)}
@@ -120,13 +120,13 @@ input:focus,textarea:focus{border-color:var(--lime)}
 
 /* profile */
 .profile{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px}
-.profile h3{font:italic 800 clamp(28px,4vw,40px)/1.1 var(--serif);margin:6px 0}
+.profile h3{font:italic 800 clamp(28px,4vw,40px)/1.1 var(--sans);margin:6px 0}
 .profile .row{margin-top:14px}
 
 /* step 1 */
 .s1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .spin{--fill:var(--panel2);border-radius:24px;padding:26px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:300px}
-.spin-face{font:italic 800 clamp(48px,9vw,76px)/1 var(--serif)}
+.spin-face{font:italic 800 clamp(48px,9vw,76px)/1 var(--sans)}
 .spin-face .vi{font-size:16px;font-style:normal;margin-top:8px;opacity:.85}
 .spin small{color:inherit;opacity:.85;max-width:340px}
 .spin[data-c=red],.spin.red{--fill:var(--red);color:#fff}
@@ -144,53 +144,86 @@ input:focus,textarea:focus{border-color:var(--lime)}
 .heads figure .head{width:56px}
 .heads figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 
-/* step 2 */
-.prog{height:8px;border-radius:9px;background:var(--panel2);overflow:hidden;margin:6px 0 18px;max-width:440px}
-.prog i{display:block;height:100%;background:var(--lime);border-radius:9px;transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.wish{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+/* step 3: wishes */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
 .wh{display:flex;gap:12px;align-items:center}
-.wh b{display:block;line-height:1.3}
+.wh .head{width:60px}
+.wh b{display:block;line-height:1.3;font-size:18px}
 .ws{font-size:12px;color:var(--muted)}
 .ws.ok{color:var(--lime)}
-textarea{resize:vertical;min-height:84px;line-height:1.5}
-.inbox{border-radius:20px;padding:18px;margin-bottom:22px}
-.inbox.locked{display:flex;gap:16px;align-items:center;border:1px dashed var(--lime);background:#c8f53c0d}
-.inbox .seal{font-size:38px}
-.inbox .sub{margin:4px 0 0;color:var(--muted)}
-.inbox.open{--fill:var(--panel)}
-.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
-.letter{background:var(--cream);color:var(--dark);border-radius:16px;padding:16px;position:relative}
-.letter::before{content:'';position:absolute;left:16px;right:16px;top:0;height:4px;background:var(--lime);border-radius:0 0 4px 4px}
-.letter .wh{margin-bottom:8px}
-.letter .head{background:#fff}
-.letter p{margin:0;white-space:pre-wrap;font-size:15px;color:var(--dark)}
+textarea{resize:vertical;min-height:120px;line-height:1.5}
+.wish{display:flex;flex-direction:column;gap:14px}
+.wish .spin-face,.pick .spin-face{font-size:clamp(28px,5vw,44px)}
+.inbox{display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center;align-items:center}
+.inbox .seal{font-size:40px;line-height:1.2}
+.letter{background:var(--cream);color:var(--dark);border-radius:14px;padding:18px;width:100%;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
 
-/* step 3 */
-.rules{counter-reset:r;list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px;max-width:780px}
-.rules li{counter-increment:r;display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.rules li::before{content:counter(r);font:italic 800 26px/1 var(--serif);color:var(--lime);min-width:18px}
+/* step 4: gift swap */
+.rules{counter-reset:r;list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rules li{counter-increment:r;display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rules li::before{content:counter(r);font:italic 800 26px/1 var(--sans);color:var(--lime);min-width:18px}
 .rules .vi{font-size:.86em;margin-top:4px}
-.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
-.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:600}
-.check input{width:22px;height:22px;accent-color:var(--lime);margin-top:1px;flex:none}
-.fld{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:16px}
-.fld input{margin-top:8px;max-width:140px;display:block;font-weight:800;font-size:18px}
-.fld small{display:block;font-weight:400;margin-top:6px}
-.draw{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
-.draw p{margin:0;color:var(--muted);max-width:480px}
+.draw{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.draw p{margin:0;color:var(--muted);max-width:520px}
+.draw .ic{font-size:44px;line-height:1.2}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;width:100%;text-align:left}
+.who label{display:flex;gap:10px;align-items:center;background:var(--bg2);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.who input{width:20px;height:20px;accent-color:var(--lime);flex:none;margin:0}
+.wheelbox{position:relative;width:min(340px,78vw)}
+.wheelbox::before{content:'';position:absolute;left:50%;top:-8px;margin-left:-14px;border:14px solid transparent;border-top:24px solid var(--lime);z-index:1;filter:drop-shadow(0 2px 2px #0008)}
+.wheel{display:block;width:100%;height:auto;transform:rotate(var(--rot))}
+.wheel.go{animation:wheel 6s var(--delay) cubic-bezier(.12,.7,.12,1) both}
+@keyframes wheel{from{transform:rotate(0)}}
+.wheel text{font:800 15px var(--sans);text-anchor:middle}
 .mygift.cane{--fill:var(--lime)}
-.mygift{color:var(--dark);border-radius:16px;padding:16px;text-align:center;font-weight:700;margin-bottom:12px}
-.mygift b{display:block;font:italic 800 46px/1.1 var(--serif)}
-.gifts{display:grid;gap:8px}
-.gifts details{background:var(--bg2);border-radius:12px}
-.gifts summary{display:flex;gap:12px;align-items:center;padding:6px 10px 6px 6px;cursor:pointer;list-style:none}
-.gifts summary::-webkit-details-marker{display:none}
-.gifts details.me{outline:2px solid var(--lime)}
-.gifts .letters{padding:4px 10px 12px}
+.mygift{color:var(--dark);border-radius:16px;padding:16px 28px;text-align:center;font-weight:700}
+.mygift b{display:block;font:italic 800 46px/1.1 var(--sans)}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;width:100%;text-align:left}
+.gifts div.g{display:flex;gap:12px;align-items:center;background:var(--bg2);border-radius:12px;padding:6px 12px 6px 6px}
+.gifts div.g.me{outline:2px solid var(--lime)}
 .gifts .n{margin-left:auto;font-weight:800;color:var(--lime);white-space:nowrap}
-.gifts .head{width:36px}
+.head{min-height:36px}
+.gifts .head,.host td .head{width:36px;min-height:34px;border-radius:9px;padding:4px 4px 0}
+
+/* host */
+section:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stats .card{padding:16px;display:flex;flex-direction:column}
+.stats .prog{margin-top:auto}
+.stats .card > .vi{margin-bottom:10px}
+.stats b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--lime)}
+.prog{height:8px;border-radius:9px;background:var(--panel2);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--lime);transform-origin:left}
+.host > .card,.host > .two{margin-top:16px}
+.tw{overflow-x:auto}
+.host table{width:100%;border-collapse:collapse;font-size:14px}
+.host th{text-align:left;font-size:12px;color:var(--muted);padding:6px 8px;vertical-align:bottom}
+.host td{padding:6px 8px;border-top:1px solid var(--line)}
+.host td .wh{gap:10px}
+.host td.c,.host th.c{text-align:center}
+.yes{color:var(--lime);font-weight:800}.no-{color:#5d7466}
+.sm{padding:5px 12px;font-size:12px}
+.host h3{margin-bottom:8px}
+.host .two .card{margin-top:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.host .two p{margin:0;color:var(--muted);font-size:14px}
+#reader{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:var(--bg)}
+#readBody{min-height:100%;display:flex;flex-direction:column;padding:clamp(18px,3vw,44px);gap:24px}
+.rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.rgrid button{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:12px;cursor:pointer;font-weight:800;display:flex;flex-direction:column;gap:10px;line-height:1.3;overflow-wrap:anywhere}
+.rgrid button:hover:not(:disabled){border-color:var(--lime)}
+.rgrid button:disabled{opacity:.4;cursor:default}
+.rgrid button.seen{border-color:var(--green)}
+.rgrid small{font-weight:600;color:var(--muted)}
+.big-letter{margin:auto;max-width:1100px;width:100%;color:var(--dark);--fill:var(--cream)!important;border-radius:32px;padding:clamp(24px,5vw,64px);text-align:center}
+.big-letter .head{width:110px;margin:0 auto 12px;background:#fff}
+.big-letter h2{margin:0 0 20px}
+.big-letter p{margin:0;font-size:clamp(22px,3.4vw,44px);line-height:1.4;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* music */
+#music{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--lime);background:var(--bg2);color:var(--lime);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 8px 22px #0009}
+#music[aria-pressed=true]{background:var(--lime);color:var(--dark)}
 
 /* dialogs */
 dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:0;width:min(900px,96vw);max-height:94vh}
@@ -200,6 +233,11 @@ dialog::backdrop{background:rgba(4,8,6,.78);backdrop-filter:blur(4px)}
 .dress{display:grid;grid-template-columns:300px 1fr;gap:22px;padding:22px;overflow:auto}
 .dstage{position:sticky;top:0;display:flex;flex-direction:column;gap:12px;align-self:start}
 .dstage .stage{border-radius:20px}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin:6px 0 10px}
+.chars button{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 4px;cursor:pointer;font-size:11px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:6px}
+.chars button svg{height:58px;width:auto}
+.chars button.on{border-color:var(--lime);background:var(--panel2)}
+.chars .vi{font-size:10px}
 .dname{font-size:13px;font-weight:700;color:var(--muted);display:block;margin:14px 0 8px}
 .opt{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .ol{font-size:13px;font-weight:700;color:var(--ink);line-height:1.25}
@@ -245,18 +283,24 @@ dialog::backdrop{background:rgba(4,8,6,.78);backdrop-filter:blur(4px)}
 .stripe{display:block;width:104px;height:6px;border-radius:6px;margin-top:12px;background:repeating-linear-gradient(-45deg,var(--red) 0 6px,#f7f5ee 6px 12px)}
 /* candy-cane frame that keeps rounded corners */
 .cane{--fill:var(--panel);border:7px solid transparent;background:linear-gradient(var(--fill),var(--fill)) padding-box,repeating-linear-gradient(-45deg,#e0322b 0 12px,#f7f5ee 12px 24px) border-box}
-footer{padding:96px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+footer.wrap{padding:96px 20px 40px;color:var(--muted);font-size:13px;text-align:center}
 .ground{display:flex;justify-content:center;align-items:flex-end;gap:10px}
 .ground .tree{width:126px}.ground .gift{width:46px}.ground .cc{width:30px}.ground .cc.flip{transform:scaleX(-1)}
 .snowbank{height:16px;max-width:440px;margin:-3px auto 22px;background:var(--cream);border-radius:50% 50% 10px 10px / 100% 100% 10px 10px}
-footer p{font:italic 800 clamp(22px,4vw,30px)/1.2 var(--serif);color:var(--ink);margin:0 0 8px}
+footer p{font:italic 800 clamp(22px,4vw,30px)/1.2 var(--sans);color:var(--ink);margin:0 0 8px}
 footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weight:600}
 
 @media (max-width:760px){
   .cal{display:none}
-  .profile{grid-template-columns:120px 1fr;gap:14px;padding:12px}
-  .profile .row .btn{padding:8px 14px;font-size:13px}
-  .s1,.g3{grid-template-columns:1fr}
+  .profile{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px;align-items:start}
+  .profile h3{font-size:22px}
+  .profile .row .btn{padding:8px 14px;font-size:13px;white-space:normal}
+  .host td,.host th{padding:6px 3px;font-size:12px}
+  .host .tw{padding:12px}
+  .host td .btn{padding:5px 8px;font-size:11px}
+  .s1,.two,.rules{grid-template-columns:1fr}
+  .stats{gap:8px}.stats .card{padding:12px}.stats b{font-size:22px}
+  .no{margin-top:22px}
   .spin{min-height:240px}
   .dress{grid-template-columns:1fr;padding:14px;gap:10px}
   .dstage{position:static;flex-direction:row;align-items:flex-end}
@@ -267,7 +311,7 @@ footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weigh
   .scene{right:14px}
   .scene .santa,.scene .deer{width:64px}
   .scene .gift{width:32px}
-  .no{font-size:48px}
+  .no{font-size:40px;min-width:58px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -294,10 +338,11 @@ footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weigh
 </header>
 
 <nav aria-label="Steps"><div class="wrap">
-  <a href="#me"><em>00</em>Character<span class="vi">Nhân vật</span></a>
-  <a href="#s1"><em>01</em>Dress code<span class="vi">Màu trang phục</span></a>
-  <a href="#s2"><em>02</em>Wishes<span class="vi">Lời chúc</span></a>
-  <a href="#s3"><em>03</em>Gift swap<span class="vi">Đổi quà</span></a>
+  <a href="#me"><em>01</em>Character<span class="vi">Nhân vật</span></a>
+  <a href="#s1"><em>02</em>Dress code<span class="vi">Màu trang phục</span></a>
+  <a href="#s2"><em>03</em>Wishes<span class="vi">Lời chúc</span></a>
+  <a href="#s3"><em>04</em>Gift swap<span class="vi">Đổi quà</span></a>
+  <a href="#host" id="navHost" hidden><em>★</em>Host<span class="vi">Dành cho host</span></a>
 </div></nav>
 
 <main class="wrap">
@@ -305,6 +350,7 @@ footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weigh
   <section id="s1"></section>
   <section id="s2"></section>
   <section id="s3"></section>
+  <section id="host"></section>
 </main>
 <footer class="wrap">
   <div class="ground stk" id="ground" aria-hidden="true"></div>
@@ -339,12 +385,15 @@ footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weigh
   <form method="dialog">
     <p class="eb" id="cTitle"></p>
     <div class="code" id="codeVal"></div>
-    <p>Screenshot or save this code to log back in on another device. <b>Don't share it</b>: it opens your wishes inbox.
-      <span class="vi">Chụp màn hình hoặc lưu mã này để vào lại trên máy khác. Đừng gửi cho ai: mã này mở được hộp thư lời chúc của bạn.</span></p>
+    <p>Screenshot or save this code to log back in on another device. <b>Don't share it</b>: it opens your wishes.
+      <span class="vi">Chụp màn hình hoặc lưu mã này để vào lại trên máy khác. Đừng gửi cho ai: mã này mở được lời chúc của bạn.</span></p>
     <div class="row"><button type="button" class="btn ghost" data-act="copy">Copy code<span class="vi">Copy mã</span></button><button class="btn lime">Saved it<span class="vi">Đã lưu</span></button></div>
   </form>
 </dialog>
 
+<dialog id="reader" aria-label="Read the wishes"><div id="readBody"></div></dialog>
+
+<button id="music" type="button" aria-pressed="false" aria-label="Christmas music"></button>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -357,7 +406,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const given = n => String(n).trim().split(/\s+/).pop();
 
 async function rpc(fn, args = {}) {
-  const r = await fetch(API + fn, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(args)});
+  const r = await fetch(API + fn, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(args), keepalive: true});
   const t = await r.text(), d = t ? JSON.parse(t) : null;
   if (!r.ok) throw new Error(d?.message || 'Connection error, try again · Lỗi kết nối, thử lại nhé');
   return d;
@@ -383,6 +432,8 @@ const HATS = {
   santa:   {n:'Santa hat', vi:'Mũ Noel', y:0, hide:true, r:['...........kkk..','......kkkkkwwwk.','.....krrrrrrkkk.','....krrrrrrrrk..','..kwwwwwwwwwwk..','..kwwwwwwwwwwk..']},
   beanie:  {n:'B71 beanie', vi:'Mũ len B71', y:1, hide:true, r:['.......kk.......','......kllk......','....kkqqqqkk....','...kqqqqqqqqk...','..kqqqqqqqqqqk..','..kllllllllllk..']},
   elf:     {n:'Elf hat', vi:'Mũ yêu tinh', y:0, hide:true, r:['............kyk.','..........kkvk..','.......kkkvvvk..','.....kkvvvvvk...','...kvvvvvvvvvk..','..krrrrrrrrrrk..']},
+  shako:   {n:'Nutcracker hat', vi:'Mũ lính chì', y:0, hide:true, r:['.....kkkkkk.....','....kxxyyxxk....','....kxxyyxxk....','....kxxxxxxk....','....kyyyyyyk....','...kkkkkkkkkk...']},
+  halo:    {n:'Halo', vi:'Vòng thiên thần', y:0, r:['.....yyyyyy.....','....y......y....','.....yyyyyy.....']},
   antlers: {n:'Reindeer antlers', vi:'Sừng tuần lộc', y:0, r:['.a.a........a.a.','.aaa........aaa.','..a..........a..','..aa........aa..','...aa......aa...']},
 };
 const FACES = {
@@ -390,6 +441,7 @@ const FACES = {
   shades:  {n:'Sunglasses', vi:'Kính râm', y:7, r:['...gggggggggg...','...glgg..glgg...']},
   glasses: {n:'Glasses', vi:'Kính cận', y:6, r:['...kkkk..kkkk...','...k..kkkk..k...','...k..k..k..k...','...kkkk..kkkk...']},
   beard:   {n:'Santa beard', vi:'Râu ông già Noel', y:9, r:['..ww........ww..','..wwwwwmmwwwww..','..wwwwwwwwwwww..','...wwwwwwwwww...','....wwwwwwww....','.....wwwwww.....','......wwww......']},
+  moustache:{n:'Moustache', vi:'Ria mép', y:10, r:['....gggggggg....','...gg......gg...']},
   rudolph: {n:'Rudolph nose', vi:'Mũi tuần lộc', y:8, r:['.......rr.......','.......rr.......']},
 };
 const TOPS = {
@@ -419,11 +471,36 @@ const TOPC  = ['#e0322b','#a61e22','#ff6f61','#2f9e55','#1e5236','#c8f53c','#f2e
 const FAM   = {red: [0, 1, 2], green: [3, 4, 5]};
 const BOTC  = ['#23272a','#2f3b55','#f2efe4','#6b4a2f','#e0322b','#1e5236'];
 const SHOEC = ['#f6f4ee','#23272a','#e0322b','#c8f53c','#6b4a2f'];
+/* 12 characters. People are wardrobe presets; the others are full sprites drawn as a left half and mirrored.
+   Heads line up with the wardrobe grid, so hats and glasses fit them too; t = scarf in the dress-code colour. */
+const half = str => { const l = str.trim().split(/\s+/); return [...Array(24 - l.length).fill('........'), ...l].map(r => r + [...r].reverse().join('')); };
+const CHARS = {
+  santa:   {n:'Santa', vi:'Ông già Noel', p:{s:1, h:'bald', hat:'santa', face:'beard', top:'santa', tc:0, bot:'pants', bc:0, shoe:'sneaker', fc:0, acc:'none'}},
+  mrs:     {n:'Mrs. Claus', vi:'Bà già Noel', p:{s:1, h:'bun', hc:5, hat:'none', face:'glasses', top:'santa', tc:0, bot:'skirt', bc:4, shoe:'boots', fc:1, acc:'none'}},
+  deer:    {n:'Reindeer', vi:'Tuần lộc', r:half(`.a.a.... .aaa.... ..aa.... ...akkkk ...kuuuu .kkuuuuu kBkuuuuu .kkuueuu ..kuueuu ..kuBBBB ..kBBBnn ..kBBBnn ...kBBBB
+    ...ktttt ..kTtttt ..kuuuuu .kuuuBBB .kuuBBBB .kuuBBBB ..kuuBBB ..kuuukk ..kuuk.. ..kuuk.. ..kkkk..`)},
+  elf:     {n:'Elf', vi:'Yêu tinh', p:{s:0, h:'short', hc:2, hat:'elf', face:'none', top:'sweater', tc:3, bot:'shorts', bc:5, shoe:'boots', fc:2, acc:'gift'}},
+  snowman: {n:'Snowman', vi:'Người tuyết', r:half(`....kkkk ...kwwww ..kwwwww ..kwwwww ..kwweww ..kwweww ..kwwwoo ..kwewww ...kwwee ...ktttt ...kTttt
+    ..kwwwww .kwwwwwe .kwwwwww kwwwwwwe kwwwwwww kwwwwwwe kWwwwwww .kWWwwww ..kWWWWW ...kkkkk`)},
+  ginger:  {n:'Gingerbread', vi:'Bánh gừng', r:half(`....kkkk ...kcccc ..kccccc ..kccccc ..kccecc ..kPcecc ..kccccc ..kcwccc ...kcwww ....kccc .kkktttt kcccTttt
+    kwcccccc .kkccccr ..kccccc ..kccccr ..kccccc .kccccck .kccckk. .kwwwk.. .kkkkk..`)},
+  penguin: {n:'Penguin', vi:'Chim cánh cụt', r:half(`....kkkk ...kdddd ..kddddd ..kdwwdd ..kwwewd ..kwwewd ..kwwwoo ..kwwwoo ..kdwwww ...kdddd ...ktttt ..kdTttt
+    .kddwwww kddwwwww kddwwwww kdkwwwww .kkwwwww ..kdwwww ..kddwww ..kooook ..kkkkkk`)},
+  bear:    {n:'Polar bear', vi:'Gấu Bắc Cực', r:half(`..kk.... .kWwkkkk .kWwwwww ..kwwwww ..kwwwww ..kwweww ..kwweww ..kwwWWW ..kwWWee ..kwwWWW ...kwwww ...ktttt ..kTtttt
+    .kwwwwww .kwwWWWW kwwWWWWW kwwWWWWW kkwWWWWW .kwwWWWW .kwwwwkk .kwwwk.. .kkkkk..`)},
+  tree:    {n:'Xmas tree', vi:'Cây thông', r:half(`.......y ......yy .......y ......kv .....kvv ....kvvr ...kvvvv ..kvvevv ..kvvevv .kvPvvvv .kvvvvee ..kkvvvv ...kvvvv
+    ..kttttt .kTttttt .kvvyvvv kvvvvvvr kVvrvvvv kVVvvvyv .kkkkkkk .....kNN .....kNN ....kNNN ....kkkk`)},
+  nut:     {n:'Nutcracker', vi:'Lính chì', p:{s:1, h:'short', hc:0, hat:'shako', face:'moustache', top:'suit', tc:0, bot:'pants', bc:1, shoe:'boots', fc:1, acc:'none'}},
+  angel:   {n:'Angel', vi:'Thiên thần', p:{s:0, h:'long', hc:3, hat:'halo', face:'none', top:'tee', tc:6, bot:'skirt', bc:2, shoe:'sneaker', fc:0, acc:'none'}},
+  guest:   {n:'B71 guest', vi:'Tự phối đồ', p:{}},
+};
+const MASCOT_OPTS = ['hat', 'face', 'tc', 'acc'];
 // ponytail: every sprite row must be 16 wide; a typo in the art shows up in the console on load
-[HEAD, ...[HAIR, HATS, FACES, TOPS, BOTS, SHOES, ACCS].flatMap(o => Object.values(o).map(v => v.r || []))].flat()
+[HEAD, ...[HAIR, HATS, FACES, TOPS, BOTS, SHOES, ACCS, CHARS].flatMap(o => Object.values(o).map(v => v.r || []))].flat()
   .forEach(r => console.assert(r.length === 16, 'bad sprite row', r));
 
 const OPTS = [
+  {k:'ch', label:'Character', vi:'Nhân vật', set:CHARS, def:'guest'},
   {k:'s', label:'Skin', vi:'Màu da', pal:SKIN},
   {k:'h', label:'Hair', vi:'Kiểu tóc', set:HAIR},
   {k:'hc', label:'Hair colour', vi:'Màu tóc', pal:HAIRC},
@@ -442,7 +519,7 @@ function norm(av) {
   av = av && typeof av === 'object' ? av : {};
   const o = {};
   for (const x of OPTS) {
-    if (x.set) o[x.k] = Object.hasOwn(x.set, av[x.k]) ? av[x.k] : Object.keys(x.set)[0];
+    if (x.set) o[x.k] = Object.hasOwn(x.set, av[x.k]) ? av[x.k] : x.def ?? Object.keys(x.set)[0];
     else { const i = Number(av[x.k]); o[x.k] = Number.isInteger(i) && i >= 0 && i < x.pal.length ? i : 0; }
   }
   return o;
@@ -461,7 +538,7 @@ const CANE = ['..kkkkkk..','.kwrrwwrk.','krwkkkkrwk','kwrk..kwrk','krwk..krwk','
 [DEER, TREE, GIFT, CANE].forEach(s => s.forEach(r => console.assert(r.length === s[0].length, 'bad sprite row', r)));
 const INK = {k:'#151515', e:'#151515', r:'#e0322b', w:'#f7f5ee', y:'#f2c230', l:'#c8f53c', v:'#2f9e55', T:'#6b4a2f', a:'#ead7af', b:'#9a6a40', B:'#d9b68c', n:'#ff3b30', z:'#1f3d2b'};
 const gift = red => `<span class="gift">${pix(GIFT, {...INK, q: red ? '#e0322b' : '#1c2520', l: red ? '#f7f5ee' : '#c8f53c'})}</span>`;
-const SANTA = {s:1, h:'bald', hat:'santa', face:'beard', top:'santa', tc:0, bot:'pants', bc:0, shoe:'sneaker', fc:0, acc:'none'};
+const SANTA = CHARS.santa.p;
 
 function pix(rs, col, cls = 'pix') {
   let out = '';
@@ -472,9 +549,10 @@ function rows(av, extra = []) {
   const g = Array.from({length: 24}, () => Array(16).fill('.'));
   const put = (rs, y0) => rs.forEach((r, i) => [...r].forEach((ch, x) => { if (ch !== '.' && g[y0 + i]) g[y0 + i][x] = ch; }));
   const hat = HATS[av.hat], hair = HAIR[av.h], acc = ACCS[av.acc], face = FACES[av.face], shoe = SHOES[av.shoe];
-  put(HEAD, 0); put(TOPS[av.top].r, 13); put(BOTS[av.bot].r, 18); put(shoe.r, shoe.y);
+  const body = CHARS[av.ch].r;
+  if (body) put(body, 0); else { put(HEAD, 0); put(TOPS[av.top].r, 13); put(BOTS[av.bot].r, 18); put(shoe.r, shoe.y); }
   if (acc.r) put(acc.r, acc.y);
-  hair.r.forEach((r, i) => { if (!(hat.hide && hair.y + i < 6)) put([r], hair.y + i); });
+  if (!body) hair.r.forEach((r, i) => { if (!(hat.hide && hair.y + i < 6)) put([r], hair.y + i); });
   if (face.r) put(face.r, face.y);
   extra.forEach(e => put(e.r, e.y));
   if (hat.r) put(hat.r, hat.y);
@@ -483,144 +561,190 @@ function rows(av, extra = []) {
 function avatar(raw, headOnly = false, extra = []) {
   const av = norm(raw), t = TOPC[av.tc], p = BOTC[av.bc];
   const col = {k:'#151515', e:'#151515', s:SKIN[av.s], b:'rgba(255,105,105,.45)', m:'#a8322d', h:HAIRC[av.hc], t, T:shade(t), p, f:SHOEC[av.fc],
-    r:'#e0322b', w:'#f7f5ee', y:'#f2c230', l:'#c8f53c', q:'#1f3d2b', v:'#2f9e55', a:'#8a5a34', g:'#111111', x:'#1b1b1b', z:'#1f3d2b'};
+    r:'#e0322b', w:'#f7f5ee', y:'#f2c230', l:'#c8f53c', q:'#1f3d2b', v:'#2f9e55', a:'#8a5a34', g:'#111111', x:'#1b1b1b', z:'#1f3d2b',
+    u:'#9a6a40', B:'#d9b68c', n:'#ff3b30', W:'#cfdbe0', c:'#b8743a', P:'#ff9aa2', d:'#2b3440', o:'#f08a24', V:'#1e6b3b', N:'#6b4a2f'};
   const svg = pix(rows(av, extra).slice(0, headOnly ? 14 : 24), col, headOnly ? 'pix h' : 'pix');
   return headOnly ? `<div class="head">${svg}</div>` : svg;
 }
 
 /* ---------- state ---------- */
-let S = null, skew = 0, code = localStorage.getItem('b71_code'), myId = null, sent = {}, inbox = null, allW = [], openW = new Set();
+let S = null, skew = 0, code = localStorage.getItem('b71_code'), myId = null, mine = {}, absent = new Set();
+let hostCode = localStorage.getItem('b71_host'), H = null;
 const now = () => new Date(Date.now() + skew);
 const isOpen = () => S && now() >= S.party;
-const me = () => S?.players.find(p => p.id === myId);
-const byId = () => Object.fromEntries(S.players.map(p => [p.id, p]));
+const seatOf = id => S.seats.find(x => x.id === id);
+const me = () => S?.seats.find(p => p.id === myId && p.joined);
+const nm = x => x.name || `Seat ${pad(x.id)}`;
+const short = x => x.name ? given(x.name) : nm(x);
+const face = x => x.joined ? avatar(x.avatar, true) : `<div class="head">${gift(true)}</div>`;
 const allowedTc = () => { const c = me()?.color; return c ? FAM[c] : TOPC.map((_, i) => i); };
+const SPIN_MS = 6000;
+const drawPhase = () => !S?.drawn ? 'none' : now() < +S.drawn + SPIN_MS ? 'spin' : 'done';
 
 async function load() {
   try {
-    const d = await rpc('state');
-    skew = new Date(d.now) - Date.now();
-    S = {...d, party: new Date(d.party_at)};
+    const t0 = Date.now(), d = await rpc('state');
+    skew = new Date(d.now) - (t0 + Date.now()) / 2;   // the wheel starts on the server clock, so halve the round trip
+    S = {...d, party: new Date(d.party_at), drawn: d.drawn_at && new Date(d.drawn_at)};
     render();
   } catch { toast("Couldn't load, retrying… · Không tải được, đang thử lại"); }
 }
 async function loadMine() {
   if (!code) return;
-  [sent, inbox] = await Promise.all([rpc('my_sent', {p_code: code}), rpc('my_inbox', {p_code: code})]);
-  allW = inbox.locked ? [] : await rpc('all_wishes', {p_code: code});
+  const m = await rpc('my_wishes', {p_code: code});
+  if (dirty) m.sent = mine.sent;   // don't roll back unsaved typing
+  mine = m;
+}
+async function loadHost() {
+  if (!hostCode) return;
+  try { H = await rpc('host_data', {p_code: hostCode}); }
+  catch (e) { if (/host code/.test(e.message)) { localStorage.removeItem('b71_host'); hostCode = H = null; } throw e; }
+}
+async function refresh() {
+  await load();
+  await Promise.allSettled([loadMine(), loadHost()]);
+  render();
 }
 
 /* ---------- render ---------- */
 function paint(id, html) {
   const el = document.getElementById(id), a = document.activeElement;
-  if (el.dataset.hold || (el.contains(a) && a.matches('input,textarea'))) return;  // don't wipe what someone is typing
+  if (el.dataset.hold || (el.contains(a) && a.matches('input[type=text],textarea'))) return;  // don't wipe what someone is typing
   if (el._html !== html) { el.innerHTML = html; el._html = html; }
 }
-const head = (no, eb, title) => `<div class="sh"><span class="no">${no}</span><div><p class="eb">${eb}</p><h2>${title}</h2><i class="stripe"></i></div></div>`;
+const head = (no, title, eb = bi(`Step ${+no}`, `Bước ${+no}`)) => `<div class="sh"><span class="no">${no}</span><div><p class="eb">${eb}</p><h2>${title}</h2><i class="stripe"></i></div></div>`;
 const chip = c => c ? `<span class="chip ${c}">${c === 'red' ? 'Red · Đỏ' : 'Green · Xanh lá'}</span>` : '<span class="chip">Not spun · Chưa quay</span>';
-const needJoin = `<div class="locked">🔒 ${bi('Pick a seat and create your character in <a href="#me">00 · Character</a> first.', 'Chọn chỗ và tạo nhân vật ở mục 00 trước nhé.')}</div>`;
+const needJoin = `<div class="locked">🔒 ${bi('Pick your name in <a href="#me">Step 1 · Character</a> first.', 'Chọn tên của bạn ở bước 1 trước nhé.')}</div>`;
 
 function render() {
   if (!S) return;
   const p = me();
-  paint('me', secMe(p)); paint('s1', secS1(p)); paint('s2', secS2(p)); paint('s3', secS3(p));
+  paint('me', secMe(p)); paint('s1', secS1(p)); paint('s2', secS2(p)); paint('s3', secS3(p)); paint('host', secHost());
+  $('#navHost').hidden = !H;
+  const w = $('.wheel:not(.go)');
+  if (w && drawPhase() === 'spin') { w.style.setProperty('--delay', `${S.drawn - now()}ms`); w.classList.add('go'); }
   tick();
 }
 
 function secMe(p) {
-  const others = Math.max(S.players.length - 1, 0), by = byId();
-  const seats = Array.from({length: S.max}, (_, i) => {
-    const id = i + 1, x = by[id];
-    if (!x) return myId && p
-      ? `<div class="seat free"><span class="plus">+</span><b>Seat ${pad(id)}</b><small>${bi('Empty', 'Còn trống')}</small></div>`
-      : `<button class="seat free" data-seat="${id}"><span class="plus">+</span><b>Seat ${pad(id)}</b><small>${bi('Tap to pick', 'Chọn chỗ này')}</small></button>`;
-    return `<div class="seat${x.id === myId ? ' mine' : ''}"><div class="stage">${avatar(x.avatar)}</div><b class="nm">${esc(x.name)}</b>
-      <div class="tags">${chip(x.color)}<span title="Wishes written · Lời chúc đã viết">✉ ${x.sent}/${others}</span>${x.gift_ready ? '<span title="Gift ready · Đã chuẩn bị quà">🎁 ready</span>' : ''}</div></div>`;
+  const joined = S.seats.filter(x => x.joined).length;
+  const seats = S.seats.map(x => {
+    if (x.joined) return `<div class="seat${x.id === myId ? ' mine' : ''}"><div class="stage">${avatar(x.avatar)}</div><b class="nm">${esc(x.name)}</b><div class="tags">${chip(x.color)}</div></div>`;
+    const inner = `<span class="plus">+</span><b>${esc(nm(x))}</b>`;
+    return p ? `<div class="seat free">${inner}<small>${bi('Not here yet', 'Chưa vào')}</small></div>`
+      : `<button class="seat free" data-seat="${x.id}">${inner}<small>${x.name ? bi('This is me', 'Đây là mình') : bi('Tap to pick', 'Chọn chỗ này')}</small></button>`;
   }).join('');
   const top = p
     ? `<div class="profile cane"><div class="stage">${avatar(p.avatar)}</div><div>
-        <p class="eb">${bi(`Seat ${pad(p.id)} · Your character`, `Chỗ ${pad(p.id)} · Nhân vật của bạn`)}</p><h3>${esc(p.name)}</h3>
+        <p class="eb">${bi('Your character', 'Nhân vật của bạn')}</p><h3>${esc(p.name)}</h3>
         <div class="muted">Dress code: ${chip(p.color)}</div>
-        <div class="row"><button class="btn lime" data-act="edit">👕 ${bi('Dress up & edit name', 'Thay đồ & sửa tên')}</button><button class="btn ghost" data-act="code">${bi('My code', 'Mã cá nhân')}</button><button class="btn ghost" data-act="logout">${bi('Log out', 'Thoát')}</button></div>
+        <div class="row"><button class="btn lime" data-act="edit">👕 ${bi('Change character & name', 'Đổi nhân vật & tên')}</button><button class="btn ghost" data-act="code">${bi('My code', 'Mã cá nhân')}</button><button class="btn ghost" data-act="logout">${bi('Log out', 'Thoát')}</button></div>
       </div></div>`
-    : `<p class="lead">${bi('10 seats for 10 people. Tap an empty seat, enter your <b>full name</b>, then dress up your character: hair, hats, glasses, tops, bottoms, shoes and extras.',
-        '10 chỗ cho 10 người. Bấm vào một chỗ trống, điền họ tên đầy đủ rồi thay đồ cho nhân vật: tóc, mũ, kính, áo, quần, giày, phụ kiện.')}</p>
+    : `<p class="lead">${bi('Find your name, tap <b>This is me</b>, then pick one of 12 Christmas characters and dress it up.',
+        'Tìm tên của bạn, bấm "Đây là mình", rồi chọn 1 trong 12 nhân vật Giáng sinh và thay đồ cho nhân vật.')}</p>
       <form class="login" data-form="login"><label for="lc">${bi('Already have a character? Enter your personal code', 'Đã tạo nhân vật rồi? Nhập mã cá nhân')}</label>
         <div class="row"><input type="text" id="lc" name="c" maxlength="6" autocomplete="off" placeholder="e.g. K7P2QX" required><button class="btn ghost">${bi('Log in', 'Vào lại')}</button></div></form>`;
-  return head('00', bi('Your character', 'Nhân vật'), p ? bi(`Hi ${esc(given(p.name))} 👋`, 'Chào mừng bạn tới tiệc') : bi('Pick a seat & create your character', 'Chọn chỗ & tạo nhân vật')) + top
-    + `<div class="board-h"><span>${bi('Guest list', 'Khách mời')}</span><span>${S.players.length}/${S.max}</span></div><div class="seats">${seats}</div>`;
+  return head('01', p ? bi(`Hi ${esc(given(p.name))} 👋`, 'Chào mừng bạn tới tiệc') : bi('Pick your character', 'Chọn nhân vật')) + top
+    + `<div class="board-h"><span>${bi('Guest list', 'Khách mời')}</span><span>${joined}/${S.max}</span></div><div class="seats">${seats}</div>`;
 }
 
 function secS1(p) {
   const cap = Math.ceil(S.max / 2);
-  const team = c => { const l = S.players.filter(x => x.color === c);
-    return `<div class="team ${c}"><div class="th"><span>${c === 'red' ? bi('Team Red ❤️', 'Team Đỏ') : bi('Team Green 💚', 'Team Xanh lá')}</span><span>${l.length}/${cap}</span></div>
+  const team = c => { const l = S.seats.filter(x => x.color === c);
+    return `<div class="team ${c}"><div class="th"><span>${c === 'red' ? bi('Team Red ❤️', 'Team Đỏ') : bi('Team Green 💚', 'Team Xanh lá')}</span><span>${l.length}</span></div>
       <div class="heads">${l.map(x => `<figure title="${esc(x.name)}">${avatar(x.avatar, true)}<figcaption>${esc(given(x.name))}</figcaption></figure>`).join('') || `<small class="muted">${bi('No one yet', 'Chưa có ai')}</small>`}</div></div>`; };
   const box = !p ? needJoin
-    : !p.color ? `<div class="spin cane" id="spinBox"><p class="eb">${bi("On Dec 23 you'll wear…", 'Tối 23/12 bạn sẽ mặc màu…')}</p><div class="spin-face">?</div>
-        <button class="btn lime big" data-act="spin">🎲 ${bi('Spin my dress code', 'Quay dress code')}</button><small>${bi('One spin only. Your result stays until the party.', 'Chỉ quay 1 lần. Kết quả giữ nguyên tới tiệc.')}</small></div>`
-    : `<div class="spin cane done ${p.color}"><p class="eb">${bi('Your dress code', 'Dress code của bạn')}</p><div class="spin-face">${p.color === 'red' ? bi('Red ❤️', 'Đỏ') : bi('Green 💚', 'Xanh lá')}</div>
-        <small>${p.color === 'red' ? bi("Wear red to the party! Your character's outfit now matches.", 'Mặc đồ màu đỏ tới tiệc nhé! Áo nhân vật đã đổi theo màu này.')
-          : bi("Wear green to the party! Your character's outfit now matches.", 'Mặc đồ màu xanh lá tới tiệc nhé! Áo nhân vật đã đổi theo màu này.')}</small></div>`;
-  return head('01', 'Step 1', bi('Random Dress Code', 'Random màu trang phục'))
-    + `<p class="lead">${bi(`Everyone randomly gets an outfit colour: <b>red ❤️</b> or <b>green 💚</b>. The app keeps it balanced, max ${cap} people per colour.`,
-        `Mỗi người random một màu trang phục: đỏ ❤️ hoặc xanh lá 💚. App tự chia đều, mỗi màu tối đa ${cap} người.`)}</p>`
+    : !p.color ? `<div class="spin cane" id="spinBox"><p class="eb">${bi("On Dec 23 you'll wear…", 'Hôm party 23/12 bạn sẽ mặc màu…')}</p><div class="spin-face">?</div>
+        <button class="btn lime big" data-act="spin">🎲 ${bi('Spin my dress code', 'Quay dress code')}</button><small>${bi('One spin only.', 'Chỉ quay 1 lần.')}</small></div>`
+    : `<div class="spin cane done ${p.color}"><p class="eb">${bi('Your dress code', 'Dress code của bạn')}</p>
+        <div class="spin-face">${p.color === 'red' ? bi('Red ❤️', 'Đỏ') : bi('Green 💚', 'Xanh lá')}</div><b>${bi('Wear this colour at the party on Dec 23.', 'Hôm party 23/12 bạn mặc màu này.')}</b></div>`;
+  return head('02', bi('Random Dress Code', 'Random màu trang phục'))
+    + `<p class="lead">${bi(`Spin once: <b>red ❤️</b> or <b>green 💚</b>. The app splits the ${S.max} of us ${cap}/${S.max - cap}.`,
+        `Quay 1 lần ra đỏ ❤️ hoặc xanh lá 💚. App tự chia ${S.max} người thành ${cap}/${S.max - cap}.`)}</p>`
     + `<div class="s1">${box}<div class="teams">${team('red')}${team('green')}</div></div>`;
 }
 
-const wsText = v => v.trim() ? 'Saved ✓ · Đã lưu' : 'Not written yet · Chưa viết';
+const wsText = v => (v || '').trim() ? 'Saved ✓ · Đã lưu' : 'Not written yet · Chưa viết';
 function secS2(p) {
-  const intro = head('02', 'Step 2', bi('Secret Christmas Wishes', 'Lời chúc Giáng sinh bí mật'))
-    + `<p class="lead">${bi('Send a short, personal Christmas wish to <b>every</b> other member. Wishes stay secret until the party: when each person receives their gift, <b>the host reads their wishes aloud</b>.',
-        'Gửi một lời chúc Giáng sinh ngắn, mang tính cá nhân cho từng người còn lại. Lời chúc được giữ bí mật tới hôm tiệc: khi mỗi người nhận quà, host sẽ đọc to lời chúc mọi người gửi cho họ.')}</p>`;
+  const intro = head('03', bi('Secret Christmas Wishes', 'Lời chúc Giáng sinh bí mật'))
+    + `<p class="lead">${bi('Spin to get <b>one person</b>, then write them a wish. Everyone receives exactly one, and nobody can read a wish written by someone else. At the party <b>the host reads each one aloud</b>, without saying who wrote it.',
+        'Quay ra 1 người rồi viết lời chúc cho người đó. Ai cũng nhận đúng 1 lời chúc, không ai đọc được lời chúc người khác viết. Ở tiệc, host đọc to từng lời chúc và không nói ai viết.')}</p>`;
   if (!p) return intro + needJoin;
-  const os = S.players.filter(x => x.id !== myId), by = byId();
-  const n = os.filter(o => (sent[o.id] || '').trim()).length, missing = S.max - S.players.length;
-  const box = !inbox ? ''
-    : inbox.locked ? `<div class="inbox locked"><div class="seal">🔒</div><div><b>${bi(`Your inbox: ${inbox.count} ${inbox.count === 1 ? 'wish' : 'wishes'} waiting`, `Hộp thư của bạn: ${inbox.count} lời chúc đang chờ`)}</b>
-        <p class="sub">Opens 6pm · Dec 23 · in <span data-cd></span><span class="vi">Mở lúc 18:00 · 23/12</span></p></div></div>`
-    : `<div class="inbox open cane"><h3>📬 ${bi(`Wishes for ${esc(given(p.name))} (${inbox.wishes.length})`, 'Lời chúc mọi người gửi bạn')}</h3><div class="letters">${inbox.wishes.map(w => { const f = by[w.from];
-        return `<article class="letter"><div class="wh">${f ? avatar(f.avatar, true) : ''}<b>From ${esc(f?.name || 'a friend')}</b></div><p>${esc(w.body)}</p></article>`; }).join('') || `<p class="muted">${bi('No wishes yet.', 'Chưa có lời chúc nào.')}</p>`}</div></div>`;
-  const cards = os.map(o => { const v = sent[o.id] || '';
-    return `<div class="wish"><div class="wh">${avatar(o.avatar, true)}<div><b>${esc(o.name)}</b><span class="ws${v.trim() ? ' ok' : ''}" id="ws${o.id}">${wsText(v)}</span></div></div>
-      <textarea data-wish="${o.id}" maxlength="500" rows="3" aria-label="Wish for ${esc(o.name)}" placeholder="Your Christmas wish for ${esc(given(o.name))}… · Lời chúc cho ${esc(given(o.name))}…">${esc(v)}</textarea></div>`; }).join('');
-  return intro + box
-    + `<div class="row" style="justify-content:space-between;max-width:440px;align-items:flex-end"><b id="wcount">Written ${n}/${os.length}</b><span class="muted" style="font-size:13px;text-align:right">${bi('Auto-saves as you type', 'Tự lưu khi bạn gõ')}</span></div>`
-    + `<div class="prog"><i id="wbar" style="transform:scaleX(${os.length ? n / os.length : 0})"></i></div>`
-    + (os.length ? `<div class="wishes">${cards}</div>` : `<div class="locked">${bi('No one else is here yet. Come back once others have joined.', 'Chưa có ai khác vào. Quay lại khi mọi người đã tạo nhân vật nhé.')}</div>`)
-    + (missing && os.length ? `<p class="muted" style="margin-top:14px">${bi(`${missing} ${missing === 1 ? 'seat is' : 'seats are'} still empty. Come back to write to them once they join.`, `Còn ${missing} chỗ chưa có người. Khi họ vào, quay lại viết thêm cho họ nhé.`)}</p>` : '');
+  const to = mine.to && seatOf(mine.to);
+  const write = !to
+    ? `<div class="spin cane pick" id="wishBox"><p class="eb">${bi("You'll write a wish for…", 'Bạn sẽ viết lời chúc cho…')}</p><div class="spin-face">?</div>
+        <button class="btn lime big" data-act="spinWish">🎁 ${bi('Spin my person', 'Quay chọn người')}</button><small>${bi('Keep it secret!', 'Giữ bí mật nhé!')}</small></div>`
+    : `<div class="card wish"><div class="wh">${face(to)}<div><span class="muted">${bi('Your wish goes to', 'Bạn viết cho')}</span><b>${esc(nm(to))}</b></div></div>
+        ${to.name ? '' : `<small class="muted">${bi('Their name shows up here once they join.', 'Tên sẽ hiện ở đây khi người đó vào app.')}</small>`}
+        <textarea id="wish" maxlength="500" rows="5" ${mine.closed ? 'readonly' : ''} aria-label="Your wish for ${esc(nm(to))}" placeholder="Write a warm Christmas wish… · Viết lời chúc Giáng sinh…">${esc(mine.sent || '')}</textarea>
+        <span class="ws${(mine.sent || '').trim() ? ' ok' : ''}" id="ws">${mine.closed ? 'Opened by the host 💌 · Host đã mở' : wsText(mine.sent)}</span></div>`;
+  const inbox = mine.inbox
+    ? `<div class="card cane inbox"><b>💌 ${bi(`A wish for ${esc(given(p.name))}`, 'Lời chúc dành cho bạn')}</b><div class="letter">${esc(mine.inbox)}</div></div>`
+    : `<div class="card inbox"><div class="seal">🔒</div><b>${bi('Your wish is sealed', 'Lời chúc của bạn đang được giữ kín')}</b>
+        <span class="muted">${isOpen() ? bi('It appears here when the host opens it.', 'Sẽ hiện ở đây khi host mở.') : bi('The host opens it at the party, from 6pm on Dec 23.', 'Host sẽ mở ở tiệc, từ 18:00 ngày 23/12.')}</span></div>`;
+  return intro + `<div class="two">${write}${inbox}</div>`;
 }
 
+function wheel(n, my) {
+  const seg = 360 / n, at = (a, r) => { const t = a * Math.PI / 180; return `${(100 + r * Math.sin(t)).toFixed(2)} ${(100 - r * Math.cos(t)).toFixed(2)}`; };
+  const C = [['#e0322b', '#fff'], ['#efede3', '#0d1410'], ['#2f9e55', '#fff']];
+  return `<div class="wheelbox"><svg class="wheel" viewBox="0 0 200 200" style="--rot:${(2520 - (my - .5) * seg).toFixed(2)}deg" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#c8f53c"/>${Array.from({length: n}, (_, i) => {
+    const [bg, fg] = i === n - 1 && n % 3 === 1 ? C[1] : C[i % 3];
+    return `<path d="M100 100L${at(i * seg, 94)}A94 94 0 0 1 ${at((i + 1) * seg, 94)}Z" fill="${bg}" stroke="#0a110d"/><text transform="rotate(${(i + .5) * seg} 100 100)" x="100" y="28" fill="${fg}">${i + 1}</text>`; }).join('')}<circle cx="100" cy="100" r="15" fill="#0a110d" stroke="#c8f53c" stroke-width="3"/></svg></div>`;
+}
 function secS3(p) {
-  const drawn = S.players.some(x => x.gets_tag), n = S.players.length;
+  const ph = drawPhase(), named = S.seats.filter(x => x.name), here = named.filter(x => !absent.has(x.id)), got = S.seats.filter(x => x.gets_tag);
+  const my = p && seatOf(p.id).gets_tag;
   let draw;
-  if (!isOpen()) draw = `<div class="draw"><div style="font-size:44px">🎁</div><b>${bi('Gift draw opens 6pm · Dec 23', 'Bốc quà mở lúc 18:00 · 23/12')}</b><p>in <span data-cd></span></p></div>`;
-  else if (!drawn) draw = `<div class="draw"><div style="font-size:44px">🎄</div><b>${bi("It's gift time!", 'Đến giờ đổi quà rồi!')}</b>
-      <p>${bi(`Once every gift is on the table and numbered 1–${n}, one person taps the button. One draw for the whole group.`, `Khi quà đã lên bàn và được đánh số 1–${n}, một người bấm nút. Chỉ bốc một lần cho cả nhóm.`)}</p>
-      ${p ? `<button class="btn lime big" data-act="draw">🎁 ${bi('Draw gifts for everyone', 'Bốc quà cho cả nhóm')}</button>` : ''}</div>`;
-  else draw = (p?.gets_tag ? `<div class="mygift cane">${esc(given(p.name))} gets<b>Gift #${p.gets_tag}</b>${bi('Open it while the host reads your wishes aloud!', 'Mở quà trong lúc host đọc lời chúc cho bạn nhé!')}</div>` : '')
-      + (p ? `<p class="muted">${bi('Host: tap a name when they open their gift, then read their wishes aloud.', 'Host: bấm vào tên người đang mở quà rồi đọc to lời chúc của họ.')}</p>` : '')
-      + `<div class="gifts">${[...S.players].sort((a, b) => a.gets_tag - b.gets_tag).map(x => { const ws = allW.filter(w => w.to === x.id), by = byId();
-          return `<details data-w="${x.id}"${openW.has(x.id) ? ' open' : ''} class="${x.id === myId ? 'me' : ''}"><summary>${avatar(x.avatar, true)}<span>${esc(x.name)}</span><span class="n">Gift #${x.gets_tag ?? '–'}</span></summary>`
-            + (p ? `<div class="letters">${ws.map(w => `<article class="letter"><div class="wh"><b>From ${esc(by[w.from]?.name || 'a friend')}</b></div><p>${esc(w.body)}</p></article>`).join('') || `<p class="muted">${bi('No wishes for this person.', 'Chưa có lời chúc nào.')}</p>`}</div>` : '')
-            + `</details>`; }).join('')}</div>`;
-  const prep = !p ? needJoin : `<div class="card">
-      <label class="check"><input type="checkbox" id="giftReady"${p.gift_ready ? ' checked' : ''}><span>${bi('My gift is ready: wrapped, no names on it', 'Mình đã chuẩn bị quà: gói kín, không ghi tên')}</span></label>
-</div>`;
-  return head('03', 'Step 3', bi('Christmas Gift Exchange', 'Đổi quà Giáng sinh'))
-    + `<ol class="rules"><li><span>${bi('Prepare one gift, <b>fully wrapped</b>, with <b>no recipient name</b> on it.', 'Chuẩn bị một món quà, gói kín, không ghi tên người nhận.')}</span></li>
-        <li><span>${bi('At the party, put your gift on the table. The host numbers each gift 1–10.', 'Tới tiệc, đặt quà lên bàn. Host dán số 1–10 lên từng món.')}</span></li>
-        <li><span>${bi('6pm, Dec 23: random draw, everyone gets a gift number. As you open your gift, the host reads aloud the wishes everyone sent you.', '18:00 ngày 23/12: bốc quà ngẫu nhiên, mỗi người nhận một số. Khi bạn mở quà, host đọc to lời chúc mọi người gửi cho bạn.')}</span></li></ol>`
-    + `<div class="g3">${prep}<div class="card">${draw}</div></div>`;
+  if (ph === 'spin') draw = `<b>${bi('Spinning for everyone…', 'Đang quay cho cả nhóm…')}</b>${wheel(got.length, my || 1)}`;
+  else if (ph === 'done') draw = (my ? `<div class="mygift cane">${esc(given(p.name))} gets<b>Gift #${my}</b>${bi('Open it while the host reads your wish!', 'Mở quà trong lúc host đọc lời chúc cho bạn nhé!')}</div>` : '')
+    + `<div class="gifts">${got.sort((a, b) => a.gets_tag - b.gets_tag).map(x => `<div class="g${x.id === myId ? ' me' : ''}">${face(x)}<span>${esc(x.name)}</span><span class="n">Gift #${x.gets_tag}</span></div>`).join('')}</div>`;
+  else if (!isOpen()) draw = `<div class="ic">🎁</div><b>${bi('The gift draw opens at 6pm · Dec 23', 'Bốc quà mở lúc 18:00 · 23/12')}</b><p>in <span data-cd></span></p>`;
+  else if (!p) draw = `<div class="ic">🎄</div><b>${bi("It's gift time!", 'Đến giờ đổi quà rồi!')}</b>${needJoin}`;
+  else draw = `<div class="ic">🎄</div><b>${bi("It's gift time! Who is here?", 'Đến giờ đổi quà! Ai đang có mặt?')}</b>
+      <p>${bi(`Untick anyone who is away. ${here.length} people = gifts numbered 1–${here.length}.`, `Ai vắng thì bỏ tick. ${here.length} người = quà đánh số 1–${here.length}.`)}</p>
+      <div class="who">${named.map(x => `<label><input type="checkbox" data-absent="${x.id}"${absent.has(x.id) ? '' : ' checked'}>${esc(x.name)}</label>`).join('')}</div>
+      <button class="btn lime big" data-act="draw"${here.length < 2 ? ' disabled' : ''}>🎁 ${bi('Draw for everyone', 'Bốc cho cả nhóm')}</button>
+      <p>${bi('Only one person needs to tap. The wheel spins on every phone at once.', 'Chỉ cần một người bấm. Vòng quay chạy cùng lúc trên mọi điện thoại.')}</p>`;
+  return head('04', bi('Christmas Gift Swap', 'Đổi quà Giáng sinh'))
+    + `<ol class="rules"><li><span>${bi('Bring one gift, <b>fully wrapped</b>, with <b>no name</b> on it.', 'Mang một món quà gói kín, không ghi tên.')}</span></li>
+        <li><span>${bi('At the party, the host puts a number on each gift.', 'Tới tiệc, host dán số lên từng món quà.')}</span></li>
+        <li><span>${bi('From 6pm, one person taps the button and everyone gets a gift number.', 'Từ 18:00, một người bấm nút, ai cũng nhận một số quà.')}</span></li></ol>`
+    + `<div class="card draw">${draw}</div>`;
 }
 
-/* countdown + reveal at party time */
-let wasOpen = null;
+/* ---------- host panel: only with the host code, at …/#host ---------- */
+function secHost() {
+  if (!hostCode) return location.hash !== '#host' ? '' : head('★', bi('Host only', 'Dành cho host'), bi('Host', 'Host'))
+    + `<form class="login" data-form="host"><label for="hc">${bi('Enter the host code', 'Nhập mã host')}</label><div class="row"><input type="text" id="hc" name="c" maxlength="12" autocomplete="off" required><button class="btn lime">${bi('Open', 'Mở')}</button></div></form>`;
+  if (!H) return '';
+  const n = k => H.filter(x => k === 'joined' ? seatOf(x.id).joined : x[k]).length;
+  const stat = (k, en, vi) => `<div class="card"><b>${n(k)}/${S.max}</b>${bi(en, vi)}<div class="prog"><i style="transform:scaleX(${n(k) / S.max})"></i></div></div>`;
+  const ok = v => v ? '<span class="yes">✓</span>' : '<span class="no-">–</span>';
+  const free = S.seats.filter(x => !x.joined);
+  return `<div class="host">${head('★', bi('Host only', 'Dành cho host'), bi('Only you see this', 'Chỉ bạn thấy phần này'))}
+    <div class="stats">${stat('joined', 'joined', 'đã vào')}${stat('spun', 'spun a colour', 'đã quay màu')}${stat('wrote', 'wrote a wish', 'đã viết lời chúc')}</div>
+    <div class="card tw"><table><thead><tr><th>${bi('Name', 'Tên')}</th><th class="c">${bi('Joined', 'Đã vào')}</th><th class="c">${bi('Colour', 'Màu')}</th><th class="c">${bi('Wish', 'Lời chúc')}</th><th></th></tr></thead><tbody>${H.map(h => { const x = seatOf(h.id);
+      return `<tr><td><div class="wh">${face(x)}<span>${esc(nm(x))}</span></div></td><td class="c">${ok(x.joined)}</td><td class="c">${ok(h.spun)}</td><td class="c">${ok(h.wrote)}</td><td>${x.joined ? `<button class="btn ghost sm" data-act="release" data-id="${x.id}">${bi('Free seat', 'Trả chỗ')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="two"><div class="card"><h3>💌 ${bi('Read the wishes', 'Màn hình đọc lời chúc')}</h3>
+        <p>${bi('Open on a laptop or TV. Tap a person to open their wish; the writer is never shown. The wish then appears on their phone.', 'Mở trên laptop hoặc TV. Bấm vào từng người để mở lời chúc, không hiện tên người viết. Lời chúc vừa mở sẽ hiện trên điện thoại người nhận.')}</p>
+        <button class="btn lime" data-act="reader"${isOpen() ? '' : ' disabled'}>${isOpen() ? bi('Open the reading screen', 'Mở màn hình đọc') : bi('Opens 6pm · Dec 23', 'Mở lúc 18:00 · 23/12')}</button>
+        ${S.drawn ? `<button class="btn ghost sm" data-act="redraw">${bi('Clear the gift draw', 'Xoá kết quả bốc quà')}</button>` : ''}</div>
+      <div class="card"><h3>📄 ${bi('Download data', 'Tải dữ liệu')}</h3>
+        <p>${bi('A CSV file with everything, <b>including who wrote to whom</b>. Keep it to yourself.', 'File CSV đầy đủ, có cả ai chúc ai. Giữ riêng, đừng gửi cho nhóm.')}</p>
+        <button class="btn ghost" data-act="csv">${bi('Download CSV', 'Tải file CSV')}</button></div></div>
+    ${free.length ? `<div class="card"><h3>📝 ${bi('Guest names', 'Tên khách mời')}</h3><p class="muted">${bi(`One full name per line, for the ${free.length} seats nobody has taken yet.`, `Mỗi dòng một họ tên, cho ${free.length} chỗ chưa có người nhận.`)}</p>
+      <textarea id="names" rows="${free.length}" aria-label="Guest names">${esc(free.map(x => x.name || '').join('\n').trimEnd())}</textarea>
+      <div class="row" style="margin-top:12px"><button class="btn lime" data-act="names">${bi('Save names', 'Lưu tên')}</button></div></div>` : ''}</div>`;
+}
+
+/* countdown + everything that flips by itself: party start, wheel stop */
+let phase = null;
 function tick() {
   if (!S) return;
-  const ms = S.party - now(), o = ms <= 0;
-  if (wasOpen === false && o) { load(); loadMine().then(render).catch(() => {}); }
-  wasOpen = o;
+  const ms = S.party - now(), o = ms <= 0, ph = `${o}${drawPhase()}`;
+  const flip = phase !== null && ph !== phase; phase = ph;   // set first: render() calls tick()
+  if (flip) { render(); if (o && code) loadMine().then(render).catch(() => {}); }
   const s = Math.floor(ms / 1000), t = o ? 'Party time! 🎄' : `${Math.floor(s / 86400)}d ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
   $$('[data-cd]').forEach(el => el.textContent = t);
 }
@@ -632,26 +756,29 @@ const rk = o => { const k = Object.keys(o); return k[ri(k.length)]; };
 function randomAv() {
   const a = {};
   for (const x of OPTS) { if (x.set) a[x.k] = rk(x.set); else { const l = x.only ? x.only() : x.pal.map((_, i) => i); a[x.k] = l[ri(l.length)]; } }
-  return a;
+  return dressAs(a, a.ch);
 }
+function dressAs(a, ch) { return {...a, ...(CHARS[ch].r ? {hat: 'none', face: 'none', acc: 'none'} : CHARS[ch].p), ch}; }
 function fixTc() { const a = allowedTc(); if (!a.includes(draft.tc)) draft.tc = a[0]; }
 function openDresser(m) {
   mode = m; const p = me();
   draft = m.edit ? norm(p.avatar) : randomAv();
   fixTc();
-  $('#fullName').value = m.edit ? p.name : '';
+  $('#fullName').value = m.edit ? p.name : seatOf(m.seat).name || '';
   $('#dEb').innerHTML = m.edit ? bi(`Seat ${pad(p.id)}`, `Chỗ ${pad(p.id)}`) : bi(`Seat ${pad(m.seat)} · New character`, `Chỗ ${pad(m.seat)} · Nhân vật mới`);
   $('#dTitle').innerHTML = m.edit ? bi('Dress up & edit name', 'Thay đồ & sửa tên') : bi('Create your character', 'Tạo nhân vật của bạn');
   $('#dOk').innerHTML = m.edit ? bi('Save', 'Lưu') : bi('Join the party 🎄', 'Vào tiệc');
   paintDresser();
   $('#dresser').showModal();
-  if (!m.edit) $('#fullName').focus();
 }
 function paintDresser() {
   $('#prev').innerHTML = avatar(draft);
   const color = me()?.color;
-  $('#opts').innerHTML = OPTS.map(x => {
-    const lab = `<span class="ol">${bi(x.label, x.vi)}</span>`;
+  const cast = CHARS[draft.ch].r;
+  $('#opts').innerHTML = `<span class="ol">${bi('Pick a character', 'Chọn nhân vật')}</span><div class="chars">${Object.entries(CHARS).map(([k, c]) =>
+      `<button type="button" data-ch="${k}" class="${draft.ch === k ? 'on' : ''}" aria-pressed="${draft.ch === k}">${avatar(draft.ch === k ? draft : dressAs(draft, k))}<span>${bi(c.n, c.vi)}</span></button>`).join('')}</div>`
+    + OPTS.filter(x => x.k !== 'ch' && (!cast || MASCOT_OPTS.includes(x.k))).map(x => {
+    const lab = `<span class="ol">${cast && x.k === 'tc' ? bi('Scarf colour', 'Màu khăn') : bi(x.label, x.vi)}</span>`;
     if (x.set) { const v = x.set[draft[x.k]];
       return `<div class="opt">${lab}<div class="step">
       <button type="button" class="arw" data-step="${x.k}" data-d="-1" aria-label="${x.label}: previous">‹</button><b>${bi(v.n, v.vi)}</b>
@@ -659,7 +786,7 @@ function paintDresser() {
     const list = x.only ? x.only() : x.pal.map((_, i) => i);
     return `<div class="opt">${lab}<div class="sw">${list.map(i =>
       `<button type="button" class="dot${draft[x.k] === i ? ' on' : ''}" style="--c:${x.pal[i]}" data-sw="${x.k}" data-i="${i}" aria-label="${x.label} ${i + 1}" aria-pressed="${draft[x.k] === i}"></button>`).join('')}</div>
-      ${x.k === 'tc' ? `<small>${color ? bi(`Locked to your dress code: ${color} tones`, `Khoá theo dress code: tông ${color === 'red' ? 'đỏ' : 'xanh lá'}`) : bi('Locks to your dress code colour after you spin', 'Sau khi quay, màu áo sẽ khoá theo dress code')}</small>` : ''}</div>`;
+      ${x.k === 'tc' ? `<small>${color ? bi(`Locked to your dress code: ${color} tones`, `Khoá theo dress code: tông ${color === 'red' ? 'đỏ' : 'xanh lá'}`) : bi('Follows your dress code after you spin', 'Sau khi quay sẽ theo màu dress code')}</small>` : ''}</div>`;
   }).join('');
 }
 $('#dForm').addEventListener('submit', async e => {
@@ -676,7 +803,7 @@ $('#dForm').addEventListener('submit', async e => {
     } else {
       const c = await rpc('join_game', {p_id: mode.seat, p_name: name, p_avatar: draft});
       code = c; myId = mode.seat; localStorage.setItem('b71_code', c);
-      await load(); await loadMine();
+      mine = {}; await load(); await loadMine();
       showCode(bi("Welcome to the party! Here's your personal code", 'Chào mừng tới tiệc! Đây là mã cá nhân của bạn'));
     }
     $('#dresser').close(); render();
@@ -696,7 +823,7 @@ async function login(c) {
 }
 function logout() {
   if (!confirm("Log out on this device? You'll need your personal code to get back in.\n\nThoát trên máy này? Muốn vào lại bạn cần mã cá nhân.")) return;
-  localStorage.removeItem('b71_code'); code = null; myId = null; sent = {}; inbox = null; allW = []; render();
+  localStorage.removeItem('b71_code'); code = null; myId = null; mine = {}; render();
 }
 async function spin(btn) {
   const box = $('#spinBox'), face = box.querySelector('.spin-face'), s1 = $('#s1');
@@ -712,61 +839,161 @@ async function spin(btn) {
   } catch (e) { toast(e.message); }
   finally { clearInterval(iv); delete s1.dataset.hold; s1._html = null; render(); load(); }
 }
-async function draw() {
-  if (!confirm('Draw gifts for the whole group? This happens once only. Make sure everyone is here and the gifts are numbered.\n\nBốc quà cho cả nhóm? Chỉ bốc 1 lần. Chắc chắn mọi người đã có mặt và quà đã được đánh số nhé.')) return;
-  try { await rpc('draw_gifts', {p_code: code}); await load(); toast('Gifts drawn! 🎁 · Đã bốc quà'); } catch (e) { toast(e.message); }
+async function spinWish(btn) {
+  const box = $('#wishBox'), f = box.querySelector('.spin-face'), s2 = $('#s2'), others = S.seats.filter(x => x.id !== myId);
+  btn.disabled = true; s2.dataset.hold = 1;
+  let i = 0; const iv = setInterval(() => { f.textContent = short(others[i++ % others.length]); }, 110);
+  try { [mine.to] = await Promise.all([rpc('spin_wish', {p_code: code}), sleep(2400)]); }
+  catch (e) { toast(e.message); }
+  finally { clearInterval(iv); delete s2.dataset.hold; s2._html = null; render(); }
 }
-async function saveGift() {
-  const ready = $('#giftReady').checked;
-  try { await rpc('save_gift', {p_code: code, p_ready: ready, p_tag: null}); me().gift_ready = ready; toast('Saved ✓ · Đã lưu'); }
-  catch (e) { toast(e.message); $('#giftReady').checked = !ready; }
-  $('#s3')._html = null; render();
+async function draw() {
+  const ids = S.seats.filter(x => x.name && !absent.has(x.id)).map(x => x.id);
+  if (!confirm(`Draw gifts for ${ids.length} people? This happens once only.\n\nBốc quà cho ${ids.length} người? Chỉ bốc 1 lần.`)) return;
+  try { await rpc('draw_gifts', {p_code: code, p_present: ids}); await load(); } catch (e) { toast(e.message); }
 }
 
-/* wishes autosave */
-const timers = {};
-function setWs(to, txt, ok) { const el = $('#ws' + to); if (el) { el.textContent = txt; el.classList.toggle('ok', !!ok); } }
-async function saveWish(to) {
-  clearTimeout(timers[to]); delete timers[to];
-  try {
-    await rpc('save_wish', {p_code: code, p_to: to, p_body: sent[to] || ''});
-    const v = sent[to] || ''; setWs(to, wsText(v), v.trim());
-    const p = me(), total = S.players.length - 1, n = S.players.filter(x => x.id !== myId && (sent[x.id] || '').trim()).length;
-    if (p) p.sent = n;
-    if ($('#wcount')) { $('#wcount').textContent = `Written ${n}/${total}`; $('#wbar').style.transform = `scaleX(${total ? n / total : 0})`; }
-  } catch (e) { setWs(to, '⚠ Not saved · Chưa lưu được: ' + e.message); }
+/* wish autosave */
+let dirty = null;
+function setWs(txt, ok) { const el = $('#ws'); if (el) { el.textContent = txt; el.classList.toggle('ok', !!ok); } }
+async function saveWish() {
+  clearTimeout(dirty); const t = dirty, body = mine.sent || '';
+  try { await rpc('save_wish', {p_code: code, p_body: body}); if (dirty === t) { dirty = null; setWs(wsText(body), body.trim()); } }
+  catch (e) { setWs('⚠ Not saved · Chưa lưu được: ' + e.message); }
 }
 document.addEventListener('input', e => {
-  const t = e.target.closest('[data-wish]'); if (!t) return;
-  const to = Number(t.dataset.wish); sent[to] = t.value; setWs(to, 'Saving… · Đang lưu…');
-  clearTimeout(timers[to]); timers[to] = setTimeout(() => saveWish(to), 900);
+  if (e.target.id !== 'wish') return;
+  mine.sent = e.target.value; setWs('Saving… · Đang lưu…');
+  clearTimeout(dirty); dirty = setTimeout(saveWish, 900);
 });
-document.addEventListener('focusout', e => {
-  const t = e.target.closest('[data-wish]'); if (!t) return;
-  const to = Number(t.dataset.wish);
-  (timers[to] ? saveWish(to) : Promise.resolve()).then(() => setTimeout(render));
-});
-addEventListener('pagehide', () => Object.keys(timers).forEach(to => saveWish(Number(to))));
+document.addEventListener('focusout', e => { if (e.target.id === 'wish' && dirty) saveWish().then(() => setTimeout(render)); });
+addEventListener('pagehide', () => { if (dirty) saveWish(); });
+
+/* host actions */
+async function hostLogin(c) {
+  hostCode = String(c || '').trim().toUpperCase();
+  try { await loadHost(); localStorage.setItem('b71_host', hostCode); } catch (e) { hostCode = null; toast(e.message); }
+  document.activeElement?.blur(); render();
+}
+// a cell starting with = + - @ would run as a formula in Excel
+const cell = v => { const t = String(v ?? ''); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" : '') + t.replace(/"/g, '""')}"`; };
+async function hostAct(a, btn) {
+  const h = {p_code: hostCode};
+  try {
+    if (a === 'names') { await rpc('host_names', {...h, p_names: $('#names').value.split('\n').map(x => x.trim().replace(/\s+/g, ' '))}); toast('Names saved ✓ · Đã lưu tên'); await refresh(); }
+    else if (a === 'release') {
+      const x = seatOf(Number(btn.dataset.id));
+      if (!confirm(`Free up ${nm(x)}'s seat? Their character and the wish they wrote are deleted.\n\nTrả chỗ của ${nm(x)}? Nhân vật và lời chúc người này đã viết sẽ bị xoá.`)) return;
+      await rpc('host_release', {...h, p_seat: x.id}); await refresh();
+    } else if (a === 'redraw') {
+      if (!confirm('Clear the gift draw so it can be done again?\n\nXoá kết quả bốc quà để bốc lại?')) return;
+      await rpc('host_reset_draw', h); await refresh();
+    } else if (a === 'csv') {
+      const d = await rpc('host_export', h);
+      const lines = [['Seat', 'Name', 'Joined', 'Dress code', 'Writes to', 'Wish', 'Gift number'], ...d.map(x => [x.seat, x.name, x.joined ? 'yes' : 'no', x.color, x.to, x.wish, x.gift])];
+      const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob(['\ufeff' + lines.map(r => r.map(cell).join(',')).join('\r\n')], {type: 'text/csv'}));
+      l.download = 'b71-xmas-host.csv'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5000);
+    } else if (a === 'reader') { await loadHost(); paintReader(); $('#reader').showModal(); }
+    else if (a === 'readBack') paintReader();
+    else if (a === 'readClose') { $('#reader').close(); render(); }
+    else if (a === 'open') {
+      const x = seatOf(Number(btn.dataset.id)), body = await rpc('host_open', {...h, p_seat: x.id});
+      H.find(y => y.id === x.id).opened = true;
+      $('#readBody').innerHTML = `<div class="big-letter cane">${face(x)}<h2>${esc(nm(x))}</h2><p>${esc(body)}</p></div><div class="row" style="justify-content:center"><button class="btn lime big" data-act="readBack">${bi('Next person', 'Người tiếp theo')}</button></div>`;
+    }
+  } catch (e) { toast(e.message); }
+}
+function paintReader() {
+  $('#readBody').innerHTML = `<div class="rtop"><h2>${bi('Who opens a wish?', 'Mở lời chúc của ai?')}</h2><button class="btn ghost" data-act="readClose">${bi('Close', 'Đóng')}</button></div>
+    <div class="rgrid">${H.map(h => { const x = seatOf(h.id);
+      return `<button data-act="open" data-id="${x.id}" class="${h.opened ? 'seen' : ''}"${h.has ? '' : ' disabled'}><div class="stage">${x.joined ? avatar(x.avatar) : ''}</div><span>${esc(nm(x))}<small class="vi">${h.opened ? 'Opened ✓ · Đã mở' : h.has ? 'Tap to open · Bấm để mở' : 'No wish yet · Chưa có lời chúc'}</small></span></button>`; }).join('')}</div>`;
+}
+
+/* ---------- music: one public-domain carol per step, synthesised so there is nothing to download ---------- */
+const TUNES = {  // melody "note beats", one chord root per bar
+  me: {bpm: 176, bar: 4, ch: 'C C C C F C D G C C C C F C G C', m:   // Jingle Bells
+    'E4 1 E4 1 E4 2 E4 1 E4 1 E4 2 E4 1 G4 1 C4 1.5 D4 .5 E4 4 F4 1 F4 1 F4 1.5 F4 .5 F4 1 E4 1 E4 1 E4 .5 E4 .5 E4 1 D4 1 D4 1 E4 1 D4 2 G4 2 ' +
+    'E4 1 E4 1 E4 2 E4 1 E4 1 E4 2 E4 1 G4 1 C4 1.5 D4 .5 E4 4 F4 1 F4 1 F4 1.5 F4 .5 F4 1 E4 1 E4 1 E4 .5 E4 .5 G4 1 G4 1 F4 1 D4 1 C4 4'},
+  s1: {bpm: 152, bar: 4, ch: 'C C G C C C G C G C G G C C F C', m:   // Deck the Halls
+    'G4 1.5 F4 .5 E4 1 D4 1 C4 1 D4 1 E4 1 C4 1 D4 .5 E4 .5 F4 .5 D4 .5 E4 1.5 D4 .5 C4 1 B3 1 C4 2 '.repeat(2) +
+    'D4 1.5 E4 .5 F4 1 D4 1 E4 1.5 F4 .5 G4 1 D4 1 E4 .5 F#4 .5 G4 1 A4 .5 B4 .5 C5 1 B4 1 A4 1 G4 2 ' +
+    'G4 1.5 F4 .5 E4 1 D4 1 C4 1 D4 1 E4 1 C4 1 A4 .5 A4 .5 A4 .5 A4 .5 G4 1.5 F4 .5 E4 1 D4 1 C4 2'},
+  s2: {bpm: 92, bar: 3, ch: 'C C C C G G C C F F C C F F C C G G C C C G C C', m:   // Silent Night
+    'G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5 1 G4 3 ' + 'A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 '.repeat(2) +
+    'D5 2 D5 1 F5 1.5 D5 .5 B4 1 C5 3 E5 3 C5 1.5 G4 .5 E4 1 G4 1.5 F4 .5 D4 1 C4 3 C4 3'},
+  s3: {bpm: 168, bar: 3, pick: 1, ch: 'C F D G C F G C C G F G C C G C', m:   // We Wish You a Merry Christmas
+    'G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 2 ' +
+    'G4 1 C5 1 C5 1 C5 1 B4 2 B4 1 C5 1 B4 1 A4 1 G4 2 D5 1 E5 1 D5 1 C5 1 G5 1 G4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 2'},
+};
+const SEMI = {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11};
+const hz = n => 440 * 2 ** (((Number(n.at(-1)) + 1) * 12 + SEMI[n[0]] + (n[1] === '#') - 69) / 12);
+function score({bpm, bar, ch, m, pick = 0}) {
+  const b = 60 / bpm, ev = [], w = m.trim().split(/\s+/); let t = 0;
+  for (let i = 0; i < w.length; i += 2) { ev.push({t: t * b, f: hz(w[i]), d: w[i + 1] * b, v: .16}); t += Number(w[i + 1]); }
+  ch.split(' ').forEach((c, i) => { const at = (pick + i * bar) * b;
+    ev.push({t: at, f: hz(c + '2'), d: bar * b, v: .13, bass: 1});
+    for (let k = 1; k < bar; k++) ev.push({t: at + k * b, f: hz(c + '3') * (k % 2 ? 1.5 : 2), d: b, v: .035, bass: 1}); });
+  // a pickup tune's last bar is short by the pickup, so its accompaniment must not spill into the loop
+  return {len: t * b, ev: ev.filter(e => e.t < t * b).sort((x, y) => x.t - y.t)};
+}
+Object.values(TUNES).forEach(t => { const beats = t.m.trim().split(/\s+/).reduce((a, x, i) => a + (i % 2 ? Number(x) : 0), 0); console.assert(beats === t.bar * t.ch.split(' ').length, 'tune length', beats, t.ch); });
+let audio = null, track = null;
+function note(e, at) {
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = e.bass ? 'triangle' : 'sine'; o.frequency.value = e.f;
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(e.v, at + .012); g.gain.exponentialRampToValueAtTime(.0008, at + Math.max(e.d, .35) + .25);
+  o.connect(g).connect(track.out); o.start(at); o.stop(at + Math.max(e.d, .35) + .3);
+  if (!e.bass) note({f: e.f * 2, d: e.d * .5, v: e.v * .35, bass: 1}, at);   // bell overtone
+}
+const section = () => ['s3', 's2', 's1'].find(id => $('#' + id).getBoundingClientRect().top < innerHeight * .45) || 'me';
+function playFor(id) {
+  if (track?.id === id) return;
+  if (track) { track.out.gain.setTargetAtTime(0, audio.currentTime, .25); const old = track.out; setTimeout(() => old.disconnect(), 2000); }
+  const out = audio.createGain(); out.gain.value = .8; out.connect(audio.destination);
+  track = {id, out, ...score(TUNES[id]), i: 0, t0: audio.currentTime + .35};
+}
+function pump() {
+  if (!audio || audio.state !== 'running') return;
+  playFor(section());
+  while (track.t0 + track.ev[track.i].t < audio.currentTime + 1.3) {
+    note(track.ev[track.i], Math.max(track.t0 + track.ev[track.i].t, audio.currentTime));
+    if (++track.i === track.ev.length) { track.i = 0; track.t0 += track.len; }
+  }
+}
+setInterval(pump, 250);
+function music(on) {
+  localStorage.setItem('b71_music', on ? 'on' : 'off');
+  if (on) { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume().then(pump); }
+  else if (audio) { audio.close(); audio = track = null; }
+  const b = $('#music'); b.setAttribute('aria-pressed', on); b.textContent = on ? '♫' : '♪'; b.title = on ? 'Music on · Đang bật nhạc' : 'Music off · Bật nhạc';
+}
+$('#music').textContent = '♪';
+$('#music').addEventListener('click', e => { e.stopPropagation(); music(!audio); });
+// browsers only allow sound after a tap, so the first tap anywhere starts it (unless it was switched off before)
+if (localStorage.getItem('b71_music') !== 'off') document.addEventListener('click', () => { if (!audio && localStorage.getItem('b71_music') !== 'off') music(true); }, {once: true});
 
 document.addEventListener('click', e => {
   const seat = e.target.closest('[data-seat]'); if (seat) return openDresser({seat: Number(seat.dataset.seat)});
   const st = e.target.closest('[data-step]');
   if (st) { const o = OPTS.find(x => x.k === st.dataset.step), keys = Object.keys(o.set);
     draft[o.k] = keys[(keys.indexOf(draft[o.k]) + Number(st.dataset.d) + keys.length) % keys.length]; return paintDresser(); }
+  const ch = e.target.closest('[data-ch]');
+  if (ch) { draft = dressAs(draft, ch.dataset.ch); fixTc(); return paintDresser(); }
   const sw = e.target.closest('[data-sw]'); if (sw) { draft[sw.dataset.sw] = Number(sw.dataset.i); return paintDresser(); }
   const btn = e.target.closest('[data-act]'), a = btn?.dataset.act;
   if (a === 'edit') openDresser({edit: true});
-  else if (a === 'rand') { draft = randomAv(); paintDresser(); }
+  else if (a === 'rand') { draft = randomAv(); fixTc(); paintDresser(); }
   else if (a === 'code') showCode();
   else if (a === 'copy') navigator.clipboard?.writeText(code).then(() => toast('Code copied ✓ · Đã copy mã'));
   else if (a === 'logout') logout();
   else if (a === 'spin') spin(btn);
   else if (a === 'draw') draw();
+  else if (a === 'spinWish') spinWish(btn);
+  else if (btn?.dataset.act) hostAct(a, btn);
 });
-document.addEventListener('submit', e => { if (e.target.dataset.form === 'login') { e.preventDefault(); login(new FormData(e.target).get('c')); } });
-document.addEventListener('toggle', e => { const id = +e.target.dataset?.w; if (id) e.target.open ? openW.add(id) : openW.delete(id); }, true);
-document.addEventListener('change', e => { if (e.target.matches('#giftReady')) saveGift(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { load(); if (code) loadMine().then(render).catch(() => {}); } });
+document.addEventListener('submit', e => { const f = e.target.dataset.form; if (!f) return; e.preventDefault(); const c = new FormData(e.target).get('c'); f === 'login' ? login(c) : hostLogin(c); });
+document.addEventListener('change', e => { const id = +e.target.dataset?.absent; if (id) { e.target.checked ? absent.delete(id) : absent.add(id); render(); } });
+document.addEventListener('visibilitychange', () => { audio?.[document.hidden ? 'suspend' : 'resume'](); if (!document.hidden) refresh(); });
 
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3600); }
 
@@ -790,11 +1017,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 /* boot */
 await load();
 if (code) {
-  try { const m = await rpc('login', {p_code: code}); myId = m.id; await loadMine(); }
+  try { const m = await rpc('login', {p_code: code}); myId = m.id; }
   catch (e) { if (/personal code/.test(e.message)) { localStorage.removeItem('b71_code'); code = null; } }
 }
-render();
-setInterval(load, 20000);
+await refresh();
+if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+addEventListener('hashchange', () => { render(); if (location.hash === '#host') $('#host').scrollIntoView(); });
+// slow normally; every 2.5s at the party until the draw is done and my wish is open
+let beat = 0;
+setInterval(() => { if (!document.hidden && (++beat % 8 === 0 || (isOpen() && (!S.drawn || (code && !mine.inbox))))) refresh(); }, 2500);
 setInterval(tick, 1000);
 </script>
 </body>
