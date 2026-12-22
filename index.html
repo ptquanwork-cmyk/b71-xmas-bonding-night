@@ -1018,16 +1018,18 @@ function pump() {
   }
 }
 setInterval(pump, 250);
+const playing = () => audio?.state === 'running';
+function musicBtn(on = playing()) { const b = $('#music'); b.setAttribute('aria-pressed', on); b.textContent = on ? '♫' : '♪'; b.title = on ? 'Music on · Đang bật nhạc' : 'Music off · Bật nhạc'; }
 function music(on) {
-  localStorage.setItem('b71_music', on ? 'on' : 'off');
-  if (on) { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume().then(pump); }
+  if (on) { if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.onstatechange = () => { musicBtn(); pump(); }; } audio.resume(); }
   else if (audio) { audio.close(); audio = track = null; }
-  const b = $('#music'); b.setAttribute('aria-pressed', on); b.textContent = on ? '♫' : '♪'; b.title = on ? 'Music on · Đang bật nhạc' : 'Music off · Bật nhạc';
+  musicBtn();
 }
-$('#music').textContent = '♪';
-$('#music').addEventListener('click', e => { e.stopPropagation(); music(!audio); });
-// browsers only allow sound after a tap, so the first tap anywhere starts it (unless it was switched off before)
-if (localStorage.getItem('b71_music') !== 'off') document.addEventListener('click', () => { if (!audio && localStorage.getItem('b71_music') !== 'off') music(true); }, {once: true});
+$('#music').addEventListener('click', () => { const on = !playing(); music(on); musicBtn(on); });   // light up at once: the speaker can take a second
+// plays on every visit; where the browser blocks sound until the visitor touches the page, the first tap or key starts it
+music(true);
+for (const t of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'])
+  document.addEventListener(t, e => { if (audio && !playing() && !e.target.closest?.('#music')) audio.resume(); }, true);
 
 document.addEventListener('click', e => {
   const seat = e.target.closest('[data-seat]'); if (seat) return openDresser({seat: Number(seat.dataset.seat)});
