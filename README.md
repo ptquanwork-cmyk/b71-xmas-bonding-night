@@ -6,6 +6,9 @@ Party app for 11 people, Dec 23, 2026 · 6pm. Live: https://b71-xmas-bonding-nig
 2. **Dress code**: one spin for red ❤️ or green 💚, split 6/5.
 3. **Wishes**: spin to get one person and write them a wish. Nobody gets themselves, everyone receives exactly one, and nobody can read someone else's.
 4. **Gift swap**: from 6pm, untick anyone absent and one person taps "Draw for everyone". The wheel spins on every phone at once.
+5. **Fun facts**: write 3 fun facts about yourself; the others see them without your name and get one guess each at who it is.
+
+Each person gets a personal code to log back in and edit or delete their character.
 
 Each step has its own Christmas carol (synthesised in the browser, public-domain melodies).
 

@@ -186,6 +186,21 @@ textarea{resize:vertical;min-height:120px;line-height:1.5}
 .head{min-height:36px}
 .gifts .head,.host td .head{width:36px;min-height:34px;border-radius:9px;padding:4px 4px 0}
 
+/* step 5: fun facts */
+.facts{display:grid;gap:12px;margin-bottom:16px}
+.facts label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;font:italic 800 22px/1 var(--sans);color:var(--lime)}
+.facts input{font:500 15px/1.5 var(--sans);color:var(--ink)}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.fcards .card{display:flex;flex-direction:column;gap:14px}
+.fcards ol{margin:0;padding-left:22px;display:grid;gap:8px;overflow-wrap:anywhere}
+.fcards li::marker{color:var(--lime);font-weight:800}
+.fcards .row{margin-top:auto;flex-wrap:nowrap}
+.fcards .hit{border-color:var(--lime)}
+.fcards .res{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+select{font:inherit;color:inherit;background:var(--bg);border:1px solid #33493b;border-radius:12px;padding:11px 12px;min-width:0;flex:1;width:100%}
+.danger{background:transparent;border:1px solid #8f3b37;color:#ff9d96}
+.danger:hover{border-color:#ff9d96}
+
 /* host */
 section:empty{display:none}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -299,6 +314,7 @@ footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weigh
   .host .tw{padding:12px}
   .host td .btn{padding:5px 8px;font-size:11px}
   .s1,.two,.rules{grid-template-columns:1fr}
+  .fcards{grid-template-columns:1fr}
   .stats{gap:8px}.stats .card{padding:12px}.stats b{font-size:22px}
   .no{margin-top:22px}
   .spin{min-height:240px}
@@ -342,6 +358,7 @@ footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weigh
   <a href="#s1"><em>02</em>Dress code<span class="vi">Màu trang phục</span></a>
   <a href="#s2"><em>03</em>Wishes<span class="vi">Lời chúc</span></a>
   <a href="#s3"><em>04</em>Gift swap<span class="vi">Đổi quà</span></a>
+  <a href="#s4"><em>05</em>Fun facts<span class="vi">Đoán xem ai</span></a>
   <a href="#host" id="navHost" hidden><em>★</em>Host<span class="vi">Dành cho host</span></a>
 </div></nav>
 
@@ -350,6 +367,7 @@ footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weigh
   <section id="s1"></section>
   <section id="s2"></section>
   <section id="s3"></section>
+  <section id="s4"></section>
   <section id="host"></section>
 </main>
 <footer class="wrap">
@@ -385,8 +403,8 @@ footer p .vi{font-family:var(--sans);font-style:normal;font-size:14px;font-weigh
   <form method="dialog">
     <p class="eb" id="cTitle"></p>
     <div class="code" id="codeVal"></div>
-    <p>Screenshot or save this code to log back in on another device. <b>Don't share it</b>: it opens your wishes.
-      <span class="vi">Chụp màn hình hoặc lưu mã này để vào lại trên máy khác. Đừng gửi cho ai: mã này mở được lời chúc của bạn.</span></p>
+    <p>Screenshot or save this code to log back in, then edit or delete your character. <b>Don't share it</b>: it opens your wishes.
+      <span class="vi">Chụp màn hình hoặc lưu mã này để vào lại, rồi sửa hoặc xoá nhân vật. Đừng gửi cho ai: mã này mở được lời chúc của bạn.</span></p>
     <div class="row"><button type="button" class="btn ghost" data-act="copy">Copy code<span class="vi">Copy mã</span></button><button class="btn lime">Saved it<span class="vi">Đã lưu</span></button></div>
   </form>
 </dialog>
@@ -569,6 +587,7 @@ function avatar(raw, headOnly = false, extra = []) {
 
 /* ---------- state ---------- */
 let S = null, skew = 0, code = localStorage.getItem('b71_code'), myId = null, mine = {}, absent = new Set();
+let F = {cards: []}, factDraft = null, picks = {};   // fun facts: server data, unsaved typing, chosen names
 let hostCode = localStorage.getItem('b71_host'), H = null;
 const now = () => new Date(Date.now() + skew);
 const isOpen = () => S && now() >= S.party;
@@ -594,6 +613,7 @@ async function loadMine() {
   const m = await rpc('my_wishes', {p_code: code});
   if (dirty) m.sent = mine.sent;   // don't roll back unsaved typing
   mine = m;
+  F = await rpc('fun_facts', {p_code: code});
 }
 async function loadHost() {
   if (!hostCode) return;
@@ -609,7 +629,7 @@ async function refresh() {
 /* ---------- render ---------- */
 function paint(id, html) {
   const el = document.getElementById(id), a = document.activeElement;
-  if (el.dataset.hold || (el.contains(a) && a.matches('input[type=text],textarea'))) return;  // don't wipe what someone is typing
+  if (el.dataset.hold || (el.contains(a) && a.matches('input[type=text],textarea,select'))) return;  // don't wipe what someone is typing
   if (el._html !== html) { el.innerHTML = html; el._html = html; }
 }
 const head = (no, title, eb = bi(`Step ${+no}`, `Bước ${+no}`)) => `<div class="sh"><span class="no">${no}</span><div><p class="eb">${eb}</p><h2>${title}</h2><i class="stripe"></i></div></div>`;
@@ -619,7 +639,7 @@ const needJoin = `<div class="locked">🔒 ${bi('Pick your name in <a href="#me"
 function render() {
   if (!S) return;
   const p = me();
-  paint('me', secMe(p)); paint('s1', secS1(p)); paint('s2', secS2(p)); paint('s3', secS3(p)); paint('host', secHost());
+  paint('me', secMe(p)); paint('s1', secS1(p)); paint('s2', secS2(p)); paint('s3', secS3(p)); paint('s4', secS4(p)); paint('host', secHost());
   $('#navHost').hidden = !H;
   const w = $('.wheel:not(.go)');
   if (w && drawPhase() === 'spin') { w.style.setProperty('--delay', `${S.drawn - now()}ms`); w.classList.add('go'); }
@@ -638,11 +658,11 @@ function secMe(p) {
     ? `<div class="profile cane"><div class="stage">${avatar(p.avatar)}</div><div>
         <p class="eb">${bi('Your character', 'Nhân vật của bạn')}</p><h3>${esc(p.name)}</h3>
         <div class="muted">Dress code: ${chip(p.color)}</div>
-        <div class="row"><button class="btn lime" data-act="edit">👕 ${bi('Change character & name', 'Đổi nhân vật & tên')}</button><button class="btn ghost" data-act="code">${bi('My code', 'Mã cá nhân')}</button><button class="btn ghost" data-act="logout">${bi('Log out', 'Thoát')}</button></div>
+        <div class="row"><button class="btn lime" data-act="edit">👕 ${bi('Edit character', 'Sửa nhân vật & tên')}</button><button class="btn ghost" data-act="code">${bi('My code', 'Mã cá nhân')}</button><button class="btn ghost" data-act="logout">${bi('Log out', 'Thoát')}</button><button class="btn danger" data-act="delete">${bi('Delete character', 'Xoá nhân vật')}</button></div>
       </div></div>`
     : `<p class="lead">${bi('Find your name, tap <b>This is me</b>, then pick one of 12 Christmas characters and dress it up.',
         'Tìm tên của bạn, bấm "Đây là mình", rồi chọn 1 trong 12 nhân vật Giáng sinh và thay đồ cho nhân vật.')}</p>
-      <form class="login" data-form="login"><label for="lc">${bi('Already have a character? Enter your personal code', 'Đã tạo nhân vật rồi? Nhập mã cá nhân')}</label>
+      <form class="login" data-form="login"><label for="lc">${bi('Already have a character? Enter your personal code to edit or delete it', 'Đã tạo nhân vật rồi? Nhập mã cá nhân để sửa hoặc xoá')}</label>
         <div class="row"><input type="text" id="lc" name="c" maxlength="6" autocomplete="off" placeholder="e.g. K7P2QX" required><button class="btn ghost">${bi('Log in', 'Vào lại')}</button></div></form>`;
   return head('01', p ? bi(`Hi ${esc(given(p.name))} 👋`, 'Chào mừng bạn tới tiệc') : bi('Pick your character', 'Chọn nhân vật')) + top
     + `<div class="board-h"><span>${bi('Guest list', 'Khách mời')}</span><span>${joined}/${S.max}</span></div><div class="seats">${seats}</div>`;
@@ -711,6 +731,25 @@ function secS3(p) {
         <li><span>${bi('At the party, the host puts a number on each gift.', 'Tới tiệc, host dán số lên từng món quà.')}</span></li>
         <li><span>${bi('From 6pm, one person taps the button and everyone gets a gift number.', 'Từ 18:00, một người bấm nút, ai cũng nhận một số quà.')}</span></li></ol>`
     + `<div class="card draw">${draw}</div>`;
+}
+
+function secS4(p) {
+  const intro = head('05', bi('Guess Who? Fun Facts', 'Đoán xem ai? Fun fact'))
+    + `<p class="lead">${bi('Write <b>3 fun facts</b> about yourself. The others see them without your name and guess who it is. One guess per person!',
+        'Viết 3 fun fact về bản thân. Mọi người sẽ thấy 3 điều đó mà không thấy tên bạn, rồi đoán xem là ai. Mỗi người chỉ được đoán 1 lần!')}</p>`;
+  if (!p) return intro + needJoin;
+  const v = factDraft || F.mine || ['', '', ''], ex = ['I once… · Mình từng…', "I can't live without… · Mình không thể thiếu…", 'Nobody knows that I… · Ít ai biết mình…'];
+  const others = S.seats.filter(x => x.joined && x.id !== myId), done = F.cards.filter(c => c.owner), hits = done.filter(c => c.owner === c.guess).length;
+  const cards = F.cards.map(c => {
+    const o = c.owner && seatOf(c.owner), hit = c.owner && c.owner === c.guess;
+    return `<div class="card${hit ? ' hit' : ''}"><b>${bi('Who is this?', 'Đây là ai?')}</b><ol>${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>${o
+      ? `<div class="wh res">${face(o)}<div><span class="ws${hit ? ' ok' : ''}">${hit ? 'You got it! · Đoán đúng rồi!' : `Not ${esc(short(seatOf(c.guess)))} · Sai rồi, đáp án là`}</span><b>${esc(nm(o))}</b></div></div>`
+      : `<div class="row"><select data-pick="${c.card}" aria-label="Who is this?"><option value="">Choose · Chọn tên</option>${others.map(x => `<option value="${x.id}"${picks[c.card] == x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button class="btn lime" data-act="guess" data-card="${c.card}">${bi('Guess', 'Đoán')}</button></div>`}</div>`; }).join('');
+  return intro + `<div class="card"><h3>${bi('Your 3 fun facts', '3 fun fact của bạn')}</h3><div class="facts" style="margin-top:14px">${v.map((t, i) =>
+      `<label>${i + 1}<input type="text" data-fact="${i}" maxlength="140" autocomplete="off" aria-label="Fun fact ${i + 1}" placeholder="${ex[i]}" value="${esc(t)}"></label>`).join('')}</div>
+      <div class="row"><button class="btn lime" data-act="facts">${bi('Save my fun facts', 'Lưu fun fact')}</button><span class="ws${F.mine && !factDraft ? ' ok' : ''}" id="fs">${factDraft ? 'Not saved yet · Chưa lưu' : F.mine ? `Saved ✓ · Đã lưu · ${F.right}/${F.total} guessed you · đoán đúng` : ''}</span></div></div>
+    <div class="board-h"><span>${bi('Guess the others', 'Đoán mọi người')}</span><span>${done.length ? `${hits}/${done.length} ✓` : ''}</span></div>
+    ${cards ? `<div class="fcards">${cards}</div>` : `<div class="locked">${bi('No fun facts from the others yet.', 'Chưa có ai khác viết fun fact.')}</div>`}`;
 }
 
 /* ---------- host panel: only with the host code, at …/#host ---------- */
@@ -803,7 +842,7 @@ $('#dForm').addEventListener('submit', async e => {
     } else {
       const c = await rpc('join_game', {p_id: mode.seat, p_name: name, p_avatar: draft});
       code = c; myId = mode.seat; localStorage.setItem('b71_code', c);
-      mine = {}; await load(); await loadMine();
+      mine = {}; F = {cards: []}; await load(); await loadMine();
       showCode(bi("Welcome to the party! Here's your personal code", 'Chào mừng tới tiệc! Đây là mã cá nhân của bạn'));
     }
     $('#dresser').close(); render();
@@ -823,7 +862,21 @@ async function login(c) {
 }
 function logout() {
   if (!confirm("Log out on this device? You'll need your personal code to get back in.\n\nThoát trên máy này? Muốn vào lại bạn cần mã cá nhân.")) return;
-  localStorage.removeItem('b71_code'); code = null; myId = null; mine = {}; render();
+  leave();
+}
+function leave() { localStorage.removeItem('b71_code'); code = null; myId = null; mine = {}; F = {cards: []}; factDraft = null; picks = {}; render(); }
+async function deleteMe() {
+  if (!confirm("Delete your character? Your wish, fun facts and guesses are deleted too, and this can't be undone.\n\nXoá nhân vật? Lời chúc, fun fact và các lượt đoán của bạn cũng bị xoá, không khôi phục được.")) return;
+  try { clearTimeout(dirty); dirty = null; await rpc('delete_me', {p_code: code}); leave(); await load(); toast('Character deleted · Đã xoá nhân vật'); } catch (e) { toast(e.message); }
+}
+async function saveFacts() {
+  const items = $$('[data-fact]').map(x => x.value.trim().replace(/\s+/g, ' '));
+  if (items.some(x => !x)) return toast('Write all 3 fun facts · Viết đủ 3 fun fact nhé');
+  try { await rpc('save_facts', {p_code: code, p_items: items}); factDraft = null; await loadMine(); document.activeElement?.blur(); render(); toast('Fun facts saved ✓ · Đã lưu fun fact'); } catch (e) { toast(e.message); }
+}
+async function guess(card) {
+  if (!picks[card]) return toast('Choose a name first · Chọn tên trước nhé');
+  try { await rpc('guess_facts', {p_code: code, p_card: card, p_guess: Number(picks[card])}); await loadMine(); document.activeElement?.blur(); render(); } catch (e) { toast(e.message); }
 }
 async function spin(btn) {
   const box = $('#spinBox'), face = box.querySelector('.spin-face'), s1 = $('#s1');
@@ -862,6 +915,7 @@ async function saveWish() {
   catch (e) { setWs('⚠ Not saved · Chưa lưu được: ' + e.message); }
 }
 document.addEventListener('input', e => {
+  if (e.target.dataset?.fact) { factDraft = $$('[data-fact]').map(x => x.value); const f = $('#fs'); f.textContent = 'Not saved yet · Chưa lưu'; f.classList.remove('ok'); return; }
   if (e.target.id !== 'wish') return;
   mine.sent = e.target.value; setWs('Saving… · Đang lưu…');
   clearTimeout(dirty); dirty = setTimeout(saveWish, 900);
@@ -924,6 +978,9 @@ const TUNES = {  // melody "note beats", one chord root per bar
   s3: {bpm: 168, bar: 3, pick: 1, ch: 'C F D G C F G C C G F G C C G C', m:   // We Wish You a Merry Christmas
     'G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 2 ' +
     'G4 1 C5 1 C5 1 C5 1 B4 2 B4 1 C5 1 B4 1 A4 1 G4 2 D5 1 E5 1 D5 1 C5 1 G5 1 G4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 2'},
+  s4: {bpm: 100, bar: 2, ch: 'C C G C F G C C C C C C C G G C C G C C', m:   // Joy to the World
+    'C5 1 B4 .75 A4 .25 G4 1.5 F4 .5 E4 1 D4 1 C4 1.5 G4 .5 A4 1.5 A4 .5 B4 1.5 B4 .5 C5 1.5 C5 .5 C5 .5 B4 .5 A4 .5 G4 .5 G4 .75 F4 .25 E4 .5 C5 .5 C5 .5 B4 .5 A4 .5 G4 .5 G4 .75 F4 .25 E4 .5 E4 .5 ' +
+    'E4 .5 E4 .5 E4 .5 E4 .25 F4 .25 G4 1.5 F4 .25 E4 .25 D4 .5 D4 .5 D4 .5 D4 .25 E4 .25 F4 1.5 E4 .25 D4 .25 C4 .5 C5 1 A4 .5 G4 .75 F4 .25 E4 .5 F4 .5 E4 1 D4 1 C4 4'},
 };
 const SEMI = {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11};
 const hz = n => 440 * 2 ** (((Number(n.at(-1)) + 1) * 12 + SEMI[n[0]] + (n[1] === '#') - 69) / 12);
@@ -945,7 +1002,7 @@ function note(e, at) {
   o.connect(g).connect(track.out); o.start(at); o.stop(at + Math.max(e.d, .35) + .3);
   if (!e.bass) note({f: e.f * 2, d: e.d * .5, v: e.v * .35, bass: 1}, at);   // bell overtone
 }
-const section = () => ['s3', 's2', 's1'].find(id => $('#' + id).getBoundingClientRect().top < innerHeight * .45) || 'me';
+const section = () => ['s4', 's3', 's2', 's1'].find(id => $('#' + id).getBoundingClientRect().top < innerHeight * .45) || 'me';
 function playFor(id) {
   if (track?.id === id) return;
   if (track) { track.out.gain.setTargetAtTime(0, audio.currentTime, .25); const old = track.out; setTimeout(() => old.disconnect(), 2000); }
@@ -986,12 +1043,16 @@ document.addEventListener('click', e => {
   else if (a === 'code') showCode();
   else if (a === 'copy') navigator.clipboard?.writeText(code).then(() => toast('Code copied ✓ · Đã copy mã'));
   else if (a === 'logout') logout();
+  else if (a === 'delete') deleteMe();
+  else if (a === 'facts') saveFacts();
+  else if (a === 'guess') guess(btn.dataset.card);
   else if (a === 'spin') spin(btn);
   else if (a === 'draw') draw();
   else if (a === 'spinWish') spinWish(btn);
   else if (btn?.dataset.act) hostAct(a, btn);
 });
 document.addEventListener('submit', e => { const f = e.target.dataset.form; if (!f) return; e.preventDefault(); const c = new FormData(e.target).get('c'); f === 'login' ? login(c) : hostLogin(c); });
+document.addEventListener('change', e => { if (e.target.dataset?.pick) picks[e.target.dataset.pick] = e.target.value; });
 document.addEventListener('change', e => { const id = +e.target.dataset?.absent; if (id) { e.target.checked ? absent.delete(id) : absent.add(id); render(); } });
 document.addEventListener('visibilitychange', () => { audio?.[document.hidden ? 'suspend' : 'resume'](); if (!document.hidden) refresh(); });
 
