@@ -875,8 +875,8 @@ async function hostLogin(c) {
   try { await loadHost(); localStorage.setItem('b71_host', hostCode); } catch (e) { hostCode = null; toast(e.message); }
   document.activeElement?.blur(); render();
 }
-// a cell starting with = + - @ would run as a formula in Excel
-const cell = v => { const t = String(v ?? ''); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" : '') + t.replace(/"/g, '""')}"`; };
+// = + - @ at the start of a cell runs as a formula in Excel; also after ; , tab or newline, where another locale may split the cell
+const cell = v => `"${String(v ?? '').replace(/(^|[;,\t\r\n"])(\s*)([=+\-@])/g, "$1$2'$3").replace(/"/g, '""')}"`;
 async function hostAct(a, btn) {
   const h = {p_code: hostCode};
   try {
